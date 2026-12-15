@@ -3,65 +3,79 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ProjectController extends Controller
 {
-    // 1. READ ALL: Display list of projects
-    public function index()
+    /**
+     * Validation rules shared by the store and update actions.
+     */
+    private const RULES = [
+        'title'       => 'required|max:255',
+        'description' => 'required',
+        'status'      => 'required|in:pending,in_progress,completed',
+    ];
+
+    /**
+     * Display a listing of projects.
+     */
+    public function index(): View
     {
         $projects = Project::latest()->get();
+
         return view('projects.index', compact('projects'));
     }
 
-    // 2. CREATE FORM: Display create form
-    public function create()
+    /**
+     * Show the form for creating a project.
+     */
+    public function create(): View
     {
         return view('projects.create');
     }
 
-    // 3. STORE: Validate and insert project into DB
-    public function store(Request $request)
+    /**
+     * Store a newly created project.
+     */
+    public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'title'       => 'required|max:255',
-            'description' => 'required',
-            'status'      => 'required|in:pending,in_progress,completed',
-        ]);
-
-        Project::create($validated);
+        Project::create($request->validate(self::RULES));
 
         return redirect()->route('projects.index')->with('success', 'Project created successfully!');
     }
 
-    // 4. READ SINGLE: Display single project details
-    public function show(Project $project)
+    /**
+     * Display the given project.
+     */
+    public function show(Project $project): View
     {
         return view('projects.show', compact('project'));
     }
 
-    // 5. EDIT FORM: Display edit form with existing data
-    public function edit(Project $project)
+    /**
+     * Show the form for editing the given project.
+     */
+    public function edit(Project $project): View
     {
         return view('projects.edit', compact('project'));
     }
 
-    // 6. UPDATE: Validate and update project in DB
-    public function update(Request $request, Project $project)
+    /**
+     * Update the given project.
+     */
+    public function update(Request $request, Project $project): RedirectResponse
     {
-        $validated = $request->validate([
-            'title'       => 'required|max:255',
-            'description' => 'required',
-            'status'      => 'required|in:pending,in_progress,completed',
-        ]);
-
-        $project->update($validated);
+        $project->update($request->validate(self::RULES));
 
         return redirect()->route('projects.index')->with('success', 'Project updated successfully!');
     }
 
-    // 7. DELETE: Remove project from DB
-    public function destroy(Project $project)
+    /**
+     * Delete the given project.
+     */
+    public function destroy(Project $project): RedirectResponse
     {
         $project->delete();
 

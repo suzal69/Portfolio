@@ -1,16 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+        <h2 class="font-semibold text-xl text-stone-900 leading-tight">
             {{ __('Add New Project') }}
         </h2>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 text-gray-900 dark:text-gray-100">
+            <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-[#d8d0c3]">
                 
                 @if ($errors->any())
-                    <div class="mb-4 p-4 bg-red-100 text-red-700 rounded-md">
+                    <div class="mb-4 p-4 bg-[#b47b56]/10 border border-[#b47b56]/20 rounded-md text-[#b47b56]">
                         <ul>
                             @foreach ($errors->all() as $error)
                                 <li>• {{ $error }}</li>
@@ -25,48 +25,52 @@
 
                     <div>
                         <x-input-label for="title" :value="__('Project Title')" />
-                        <x-text-input id="title" class="block mt-1 w-full" type="text" name="title" :value="old('title')" required />
+                        <x-text-input id="title" type="text" name="title" :value="old('title')" required />
                     </div>
 
                     <div>
-                        <x-input-label for="tech_stack" :value="__('Tech Stack (e.g., PHP, MySQL, Tailwind)')" />
-                        <x-text-input id="tech_stack" class="block mt-1 w-full" type="text" name="tech_stack" :value="old('tech_stack')" required />
+                        <x-input-label for="tech_stack" :value="__('Tech Stack')" />
+                        <x-text-input id="tech_stack" type="text" name="tech_stack" :value="old('tech_stack')" placeholder="e.g. Laravel, Tailwind CSS, MySQL" required />
+                        <p class="mt-1 text-xs text-stone-500 italic">Comma-separated list of technologies used.</p>
                     </div>
 
                     <div>
                         <x-input-label for="description" :value="__('Description')" />
-                        <textarea id="description" name="description" rows="4" class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>{{ old('description') }}</textarea>
+                        <textarea id="description" name="description" rows="4" required>{{ old('description') }}</textarea>
+                        <p class="mt-1 text-xs text-stone-500 italic">A short description shown on the portfolio card.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <x-input-label for="live_url" :value="__('Live URL (Optional)')" />
-                            <x-text-input id="live_url" class="block mt-1 w-full" type="url" name="live_url" :value="old('live_url')" placeholder="https://example.com" />
+                            <x-input-label for="live_url" :value="__('Live Demo URL (Optional)')" />
+                            <x-text-input id="live_url" type="url" name="live_url" :value="old('live_url')" placeholder="https://example.com" />
+                            <p class="mt-1 text-xs text-stone-500 italic">The public URL where this project is live (if deployed).</p>
                         </div>
                         <div>
                             <x-input-label for="github_url" :value="__('GitHub Repository URL (Optional)')" />
-                            <x-text-input id="github_url" class="block mt-1 w-full" type="url" name="github_url" :value="old('github_url')" placeholder="https://github.com/..." />
+                            <x-text-input id="github_url" type="url" name="github_url" :value="old('github_url')" placeholder="https://github.com/..." />
+                            <p class="mt-1 text-xs text-stone-500 italic">The public GitHub repository for this project.</p>
                         </div>
                     </div>
 
                     <div>
                         <x-input-label for="image_url" :value="__('External Image URL (Optional)')" />
-                        <x-text-input id="image_url" class="block mt-1 w-full" type="url" name="image_url" :value="old('image_url')" placeholder="https://imgur.com/..." />
-                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Pasting a URL here will take priority over the file upload.</p>
+                        <x-text-input id="image_url" type="url" name="image_url" :value="old('image_url')" placeholder="https://imgur.com/..." />
+                        <p class="mt-1 text-xs text-stone-500 italic">Pasting a URL here will take priority over the file upload below.</p>
                     </div>
 
                     <div class="relative flex items-center">
-                        <div class="flex-grow border-t border-gray-600"></div><span class="flex-shrink mx-4 text-gray-400 text-sm">OR</span><div class="flex-grow border-t border-gray-600"></div>
+                        <div class="flex-grow border-t border-[#d8d0c3]"></div><span class="flex-shrink mx-4 text-stone-400 text-sm">OR</span><div class="flex-grow border-t border-[#d8d0c3]"></div>
                     </div>
 
                     <div>
                         <x-input-label for="image" :value="__('Upload Project Image')" />
-                        <input id="image" type="file" name="image" class="block mt-1 w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500">
+                        <input id="image" type="file" name="image" class="block mt-1 w-full text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#b47b56] file:text-white hover:file:bg-[#9a6240]">
                     </div>
 
                     <div class="flex items-center gap-4">
                         <x-primary-button>{{ __('Save Project') }}</x-primary-button>
-                        <a href="{{ route('portfolio.index') }}" class="text-sm text-gray-600 dark:text-gray-400 hover:underline">Cancel</a>
+                        <a href="{{ route('portfolio.index') }}" class="text-sm text-stone-600 hover:text-[#b47b56] hover:underline">Cancel</a>
                     </div>
                 </form>
 
