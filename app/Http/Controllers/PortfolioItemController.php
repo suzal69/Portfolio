@@ -20,17 +20,17 @@ class PortfolioItemController extends Controller
     private function rules(): array
     {
         return [
-            'title'       => 'required|max:255',
-            'description' => 'required',
-            'tech_stack'  => 'required',
-            'live_url'    => 'nullable|url',
-            'github_url'  => 'nullable|url',
-            'image_url'   => 'nullable|url',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048|exclude_if:image_url,null',
-            'category'       => ['required', Rule::in(array_keys(PortfolioItem::CATEGORIES))],
-            'testing_types'  => 'nullable|string|max:255',
-            'testing_scope'  => 'nullable|string',
-            'outcome'        => 'nullable|string',
+            'title'           => 'required|max:255',
+            'description'     => 'required',
+            'tech_stack'      => 'required',
+            'live_url'        => 'nullable|url',
+            'github_url'      => 'nullable|url',
+            'image_url'       => 'nullable|url',
+            'image'           => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048|exclude_if:image_url,null',
+            'category'        => ['required', Rule::in(array_keys(PortfolioItem::CATEGORIES))],
+            'testing_types'   => 'nullable|string|max:255',
+            'testing_scope'   => 'nullable|string',
+            'outcome'         => 'nullable|string',
             'coverage_matrix' => 'nullable|string|max:4000',
         ];
     }
