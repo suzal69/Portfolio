@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $portfolioItem->title }} | Sujal Sthapit</title>
+    <title>{{ $portfolioItem->title }} | {{ \App\Models\SiteContent::get('brand_name', 'Sujal Sthapit') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#faf8f5] text-stone-900 font-sans antialiased overflow-x-clip selection:bg-[#b47b56] selection:text-[#171717]">
@@ -12,7 +12,7 @@
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#d8d0c3] shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center gap-4">
             <a href="{{ route('home') }}" class="font-bold text-base sm:text-lg tracking-wide text-stone-900 shrink-0">
-                Sujal
+                {{ \App\Models\SiteContent::get('brand_name', 'Sujal Sthapit') }}
             </a>
             <a href="{{ route('home') }}#projects" class="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-stone-600 hover:text-[#9a6240] transition-colors">
                 <span aria-hidden="true">←</span> Back to Portfolio
@@ -231,7 +231,7 @@
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
                 <a href="https://github.com/suzal69" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 transition-colors">GitHub</a>
                 <a href="https://www.linkedin.com/in/suzal-sthapit" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 transition-colors">LinkedIn</a>
-                <a href="mailto:sthapitsuzal@gmail.com" class="hover:text-stone-900 transition-colors">Email</a>
+                <a href="mailto:{{ \App\Models\SiteContent::get('contact_email', 'sthapitsuzal@gmail.com') }}" class="hover:text-stone-900 transition-colors">Email</a>
             </div>
         </div>
     </footer>

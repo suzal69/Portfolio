@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ \App\Models\SiteContent::get('site_title', 'Sujal Sthapit | QA & Full-Stack Engineer') }}</title>
+    <title>{{ \App\Models\SiteContent::get('site_title', 'Sujal Sthapit | QA & Automation Engineer') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#faf8f5] text-stone-900 font-sans antialiased overflow-x-clip selection:bg-[#b47b56] selection:text-[#171717]">
 
     @php
-        $cvPath = 'cv/Sujal-Sthapit-CV.pdf';
-        $cvAvailable = file_exists(public_path($cvPath));
-        $cvUrl = asset($cvPath);
+        $assetUrl = fn (string $path): string => Str::startsWith($path, ['http://', 'https://', '//'])
+            ? $path
+            : asset(ltrim($path, '/'));
+
+        $brandName = \App\Models\SiteContent::get('brand_name', 'Sujal Sthapit');
+        $contactEmail = \App\Models\SiteContent::get('contact_email', 'sthapitsuzal@gmail.com');
+
+        $cvPath = \App\Models\SiteContent::get('cv_path', 'cv/Sujal-Sthapit-CV.pdf');
+        $cvUrl = $assetUrl($cvPath);
+        $cvAvailable = Str::startsWith($cvPath, ['http://', 'https://', '//']) || file_exists(public_path(ltrim($cvPath, '/')));
     @endphp
 
     <!-- Header / Navbar -->
@@ -20,7 +27,7 @@
             class="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#d8d0c3] shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center gap-4">
             <a href="{{ route('home') }}" class="font-bold text-base sm:text-lg tracking-wide text-stone-900 shrink-0">
-                Sujal
+                {{ $brandName }}
             </a>
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium" aria-label="Primary">
                 <a href="{{ route('home') }}" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Home</a>
@@ -90,7 +97,7 @@
             <!-- Center portrait -->
             <div class="lg:col-span-1 relative flex justify-center">
                 <div class="w-48 h-48 lg:w-64 lg:h-64 rounded-full overflow-hidden border border-[#e5dfd5] bg-white shadow-sm relative">
-                    <img src="{{ asset('images/profile.jpg') }}" alt="Sujal Sthapit" class="w-full h-full object-cover object-top">
+                    <img src="{{ $assetUrl(\App\Models\SiteContent::get('hero_portrait_path', 'images/profile.jpg')) }}" alt="{{ $brandName }}" class="w-full h-full object-cover object-top">
                 </div>
             </div>
 
@@ -161,7 +168,7 @@
     </section>
 
     <!-- Featured Work Showcase -->
-    @php $totalProjects = 1 + count($items ?? []); @endphp
+    @php $totalProjects = count($items ?? []); @endphp
     @php
         $categoryLabels = \App\Models\PortfolioItem::CATEGORIES;
     @endphp
@@ -192,43 +199,11 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Featured QA-Portfolio GitHub Repo -->
-            <div x-show="selectedCategory === 'all' || selectedCategory === 'qa'" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
-                <img src="{{ asset('images/portfolio.jpg') }}" alt="QA-Portfolio" class="w-full h-40 object-cover rounded-xl mb-4">
-                <div class="mb-2 flex min-h-[1.75rem] flex-col gap-y-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-x-2">
-                    <div class="flex items-center gap-x-1.5">
-                        <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">Featured · GitHub</span>
-                        <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">QA Automation</span>
-                    </div>
-                    <a href="https://github.com/suzal69/QA-Portfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#b47b56] hover:text-[#9a6240] transition-colors focus:outline-none rounded" aria-label="View QA-Portfolio on GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><title>GitHub</title><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.42 7.92-5.3 6.6-5.3 6.6c-.926-.65.07-.672.07-.672 1.005.08 1.535 1.06 1.535 1.06 1.168 1.576 2.53 1.123 3.165 1.123 1.25-.397 2.12-1.01 2.12-1.01-1.02-.65-1.92-1.32-2.12-1.99-.07-.38-.29-1.04-.77-1.43-2.57-.36-5.28-1.28-5.28-5.71 0-1.26.45-2.29 1.19-3.1-.12-.3-.54-1.52.12-3.17 0 0 .96-.31 3.15 1.19a11.1 11.1 0 0 1 3 0c2.15-1.5 3.15-1.19 3.15-1.19.66 1.65.24 2.87.12 3.17.74.81 1.19 1.84 1.19 3.1 0 4.43-2.72 5.35-5.29 5.71.42.36.81 1.07.81 2.22 0 1.6-.01 2.9-.01 3.28 0 .315.22.695.83.575C20.565 21.79 24 17.29 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                        <span class="text-xs font-semibold uppercase tracking-wider whitespace-nowrap">GitHub</span>
-                    </a>
-                </div>
-                <div class="flex flex-col">
-                    <h3 class="text-2xl font-black text-stone-900 tracking-tight mb-3 group-hover:text-[#b47b56] transition-colors duration-300">
-                        {{ \App\Models\SiteContent::get('qa_portfolio_title', 'QA-Portfolio') }}
-                    </h3>
-                    <p class="text-stone-600 text-sm leading-relaxed mb-4 line-clamp-3 group-hover:text-stone-700 transition-colors duration-300">
-                        {{ \App\Models\SiteContent::get('qa_portfolio_desc', 'End-to-end QA automation portfolio with Playwright, pytest, API testing, and CI/CD pipelines on GitHub Actions.') }}
-                    </p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">Playwright</span>
-                        <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">pytest</span>
-                        <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">GitHub Actions</span>
-                    </div>
-                    <a href="https://github.com/suzal69/QA-Portfolio" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#9a6240] hover:text-[#b47b56] transition-colors">
-                        View Repository
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Database Portfolio Items -->
-            @php $idx = 1; @endphp
+            <!-- Portfolio Items -->
+            @php $idx = 0; @endphp
             @forelse($items as $item)
                 @php $cardImageUrl = $item->imageUrl(); @endphp
-                <div x-show="(selectedCategory === 'all' || selectedCategory === '{{ $item->category }}') && (showAll || {{ $idx }} < 6)" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
+                <div x-show="selectedCategory === 'all' ? (showAll || {{ $idx }} < 6) : selectedCategory === '{{ $item->category }}'" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
                     @if($cardImageUrl)
                         <img src="{{ $cardImageUrl }}" alt="{{ $item->title }}" class="w-full h-40 object-cover rounded-xl mb-4" loading="lazy">
                     @else
@@ -278,7 +253,7 @@
             @endforelse
         </div>
         @if($totalProjects > 6)
-            <div class="mt-8 flex justify-center">
+            <div class="mt-8 flex justify-center" x-show="selectedCategory === 'all'">
                 <button x-on:click="showAll = !showAll"
                         x-text="showAll ? 'Show Less' : 'Show More Projects'"
                         class="inline-flex items-center justify-center rounded-full bg-[#171717] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#2c2a29] whitespace-nowrap transition-colors duration-300">
@@ -304,11 +279,11 @@
             <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-10">
                 <div>
                     <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Bug Reports</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Bugs I've Found</h2>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('bugs_heading', "Bugs I've Found") }}</h2>
                     <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
                 </div>
                 <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
-                    Sanitized defects documented with severity, reproduction steps, and expected vs. actual results. Open a card to read the full report.
+                    {{ \App\Models\SiteContent::get('bugs_subtitle', 'Sanitized defects documented with severity, reproduction steps, and expected vs. actual results. Open a card to read the full report.') }}
                 </p>
             </div>
 
@@ -466,7 +441,7 @@
                 </div>
                 <div class="relative flex justify-center">
                     <div class="w-64 h-64 lg:w-80 lg:h-80 rounded-[2rem] overflow-hidden border border-[#e5dfd5] bg-white shadow-sm relative">
-                        <img src="{{ asset('images/profile.jpg') }}" alt="Sujal Sthapit" class="w-full h-full object-cover object-top">
+                        <img src="{{ $assetUrl(\App\Models\SiteContent::get('about_portrait_path', 'images/profile.jpg')) }}" alt="{{ $brandName }}" class="w-full h-full object-cover object-top">
                     </div>
                 </div>
             </div>
@@ -479,11 +454,11 @@
             <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-12">
                 <div>
                     <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Experience</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Experience, Education &amp; Teaching</h2>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('timeline_heading', 'Experience, Education & Teaching') }}</h2>
                     <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
                 </div>
                 <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
-                    The roles, study, and teaching that shape how I approach software quality.
+                    {{ \App\Models\SiteContent::get('timeline_subtitle', 'The roles, study, and teaching that shape how I approach software quality.') }}
                 </p>
             </div>
 
@@ -519,11 +494,11 @@
         <div class="mb-12 flex flex-col gap-4 md:flex-row md:justify-between md:items-end">
             <div>
                 <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Capabilities</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">QA &amp; Test Automation First, Full-Stack Depth Behind It</h2>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('capabilities_heading', 'QA & Test Automation First, Full-Stack Depth Behind It') }}</h2>
                 <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
             </div>
             <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
-                I lead with testing and automation. Laravel development is the supporting depth that helps me isolate root causes and verify fixes.
+                {{ \App\Models\SiteContent::get('capabilities_subtitle', 'I lead with testing and automation. Laravel development is the supporting depth that helps me isolate root causes and verify fixes.') }}
             </p>
         </div>
 
@@ -648,7 +623,7 @@
                 {{ \App\Models\SiteContent::get('cta_primary', 'CONTACT ME') }}
             </button>
             <p class="mt-4 text-sm text-stone-500">
-                Or email <a href="mailto:sthapitsuzal@gmail.com" class="text-[#9a6240] hover:text-[#b47b56] underline">sthapitsuzal@gmail.com</a>
+                Or email <a href="mailto:{{ $contactEmail }}" class="text-[#9a6240] hover:text-[#b47b56] underline">{{ $contactEmail }}</a>
             </p>
         </div>
 
@@ -667,7 +642,7 @@
                 <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-5 py-4 backdrop-blur-md sm:px-6">
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a6240]">/ Contact</p>
-                        <h3 id="contact-modal-title" class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">Let's build better software</h3>
+                        <h3 id="contact-modal-title" class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('contact_modal_title', "Let's build better software") }}</h3>
                     </div>
                     <button type="button" x-ref="contactClose" @click="contactOpen = false" aria-label="Close contact form"
                             class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-[#f2eee8] hover:text-[#9a6240] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50 transition-colors">
@@ -684,7 +659,7 @@
                                 <path d="M20 6 9 17l-5-5"/>
                             </svg>
                         </span>
-                        <h4 class="mt-4 text-xl font-bold text-stone-900">Thanks for reaching out</h4>
+                        <h4 class="mt-4 text-xl font-bold text-stone-900">{{ \App\Models\SiteContent::get('contact_success_heading', 'Thanks for reaching out') }}</h4>
                         <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-600">Your message is in my inbox. I'll get back to you as soon as I can.</p>
                         <button type="button" @click="contactOpen = false" class="mt-6 inline-flex items-center justify-center rounded-full bg-[#171717] px-6 py-3 text-sm font-bold text-[#faf8f5] hover:bg-[#2c2a29] transition-colors focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50">
                             Close
@@ -724,7 +699,7 @@
                         </div>
 
                         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                            <p class="text-xs text-stone-500">Usually replies within a day or two.</p>
+                            <p class="text-xs text-stone-500">{{ \App\Models\SiteContent::get('contact_response_note', 'Usually replies within a day or two.') }}</p>
                             <x-primary-button>Send Message</x-primary-button>
                         </div>
                     </form>
@@ -737,7 +712,7 @@
             <div class="flex flex-row flex-wrap justify-center items-center gap-x-6 gap-y-2 sm:whitespace-nowrap">
                 <a href="https://github.com/suzal69" target="_blank" rel="noopener noreferrer" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">GitHub</a>
                 <a href="https://www.linkedin.com/in/suzal-sthapit" target="_blank" rel="noopener noreferrer" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">LinkedIn</a>
-                <a href="mailto:sthapitsuzal@gmail.com" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Email</a>
+                <a href="mailto:{{ $contactEmail }}" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Email</a>
                 @if($cvAvailable)
                     <a href="{{ $cvUrl }}" download class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Download CV</a>
                 @else
