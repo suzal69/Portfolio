@@ -43,6 +43,36 @@ class PortfolioItem extends Model
     }
 
     /**
+     * Resolve the stored image path to a public URL, or null when it cannot be served.
+     *
+     * Handles absolute URLs, public-relative paths (images/...), storage paths
+     * (storage/... or uploaded disk paths), and returns null for missing files
+     * so views can render a styled fallback instead of a broken image.
+     */
+    public function imageUrl(): ?string
+    {
+        $path = is_string($this->image_path) ? trim($this->image_path) : '';
+
+        if ($path === '') {
+            return null;
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '//')) {
+            return $path;
+        }
+
+        $path = ltrim($path, '/');
+
+        foreach ([$path, 'storage/' . $path] as $candidate) {
+            if (file_exists(public_path($candidate))) {
+                return asset($candidate);
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Render the coverage matrix as editable "Area | Status | Notes" lines.
      */
     public function coverageMatrixAsText(): string

@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Form Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Where contact-form notifications are delivered. Set CONTACT_EMAIL in
+    | the environment to override it.
+    |
+    */
+
+    'contact_address' => env('CONTACT_EMAIL', 'sthapitsuzal@gmail.com'),
+
 ];

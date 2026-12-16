@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BugReport;
 use App\Models\PortfolioItem;
+use App\Models\TimelineEntry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -46,7 +47,12 @@ class PortfolioItemController extends Controller
             ->sortBy(fn (BugReport $bug) => array_search($bug->severity, BugReport::SEVERITIES, true))
             ->values();
 
-        return view('welcome', compact('items', 'bugs'));
+        $timeline = TimelineEntry::where('is_published', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('welcome', compact('items', 'bugs', 'timeline'));
     }
 
     /**
@@ -145,13 +151,26 @@ class PortfolioItemController extends Controller
     }
 
     /**
-     * Delete the item's stored image file, if any.
+     * Delete the item's uploaded image file, if any.
+     *
+     * External URLs, bundled public assets (images/...), and storage-relative
+     * paths are not owned by the public disk and are left untouched.
      */
     private function deleteImage(?PortfolioItem $item): void
     {
-        if ($item?->image_path) {
-            Storage::disk('public')->delete($item->image_path);
+        $path = $item?->image_path;
+
+        if (! is_string($path) || trim($path) === '') {
+            return;
         }
+
+        $path = trim($path);
+
+        if (str_starts_with($path, ['http://', 'https://', '//', 'images/', 'storage/'])) {
+            return;
+        }
+
+        Storage::disk('public')->delete($path);
     }
 
     /**

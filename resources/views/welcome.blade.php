@@ -22,11 +22,13 @@
             <a href="{{ route('home') }}" class="font-bold text-base sm:text-lg tracking-wide text-stone-900 shrink-0">
                 Sujal
             </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Primary">
-                <a href="{{ route('home') }}" class="text-stone-600 hover:text-[#9a6240] transition-colors">Home</a>
-                <a href="#about" class="text-stone-600 hover:text-[#9a6240] transition-colors">About</a>
-                <a href="#projects" class="text-stone-600 hover:text-[#9a6240] transition-colors">Portfolio</a>
-                <a href="#capabilities" class="text-stone-600 hover:text-[#9a6240] transition-colors">Capabilities</a>
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium" aria-label="Primary">
+                <a href="{{ route('home') }}" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Home</a>
+                <a href="#about" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">About</a>
+                <a href="#experience" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Timeline</a>
+                <a href="#projects" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Portfolio</a>
+                <a href="#bugs" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Bugs</a>
+                <a href="#capabilities" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Capabilities</a>
             </nav>
             <button type="button"
                     @click="open = !open"
@@ -56,14 +58,16 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-sm font-medium">
                 <a href="{{ route('home') }}" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Home</a>
                 <a href="#about" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">About</a>
+                <a href="#experience" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Timeline</a>
                 <a href="#projects" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Portfolio</a>
+                <a href="#bugs" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Bugs</a>
                 <a href="#capabilities" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Capabilities</a>
             </div>
         </nav>
     </header>
 
     <!-- Hero Section -->
-    <section class="pt-32 sm:pt-40 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+    <section class="pt-28 sm:pt-32 lg:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
         <!-- Decorative glows -->
         <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[50%] bg-[#b47b56]/10 rounded-full blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[50%] bg-[#9a6240]/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -191,7 +195,7 @@
             <!-- Featured QA-Portfolio GitHub Repo -->
             <div x-show="selectedCategory === 'all' || selectedCategory === 'qa'" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
                 <img src="{{ asset('images/portfolio.jpg') }}" alt="QA-Portfolio" class="w-full h-40 object-cover rounded-xl mb-4">
-                <div class="px-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-2 gap-y-1.5 mb-2">
+                <div class="mb-2 flex min-h-[1.75rem] flex-col gap-y-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-x-2">
                     <div class="flex items-center gap-x-1.5">
                         <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">Featured · GitHub</span>
                         <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">QA Automation</span>
@@ -201,11 +205,11 @@
                         <span class="text-xs font-semibold uppercase tracking-wider whitespace-nowrap">GitHub</span>
                     </a>
                 </div>
-                <div class="h-full p-8 flex flex-col">
+                <div class="flex flex-col">
                     <h3 class="text-2xl font-black text-stone-900 tracking-tight mb-3 group-hover:text-[#b47b56] transition-colors duration-300">
                         {{ \App\Models\SiteContent::get('qa_portfolio_title', 'QA-Portfolio') }}
                     </h3>
-                    <p class="text-stone-600 text-sm leading-relaxed mb-4 group-hover:text-stone-700 transition-colors duration-300">
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4 line-clamp-3 group-hover:text-stone-700 transition-colors duration-300">
                         {{ \App\Models\SiteContent::get('qa_portfolio_desc', 'End-to-end QA automation portfolio with Playwright, pytest, API testing, and CI/CD pipelines on GitHub Actions.') }}
                     </p>
                     <div class="flex flex-wrap gap-2 mt-auto">
@@ -213,22 +217,26 @@
                         <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">pytest</span>
                         <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">GitHub Actions</span>
                     </div>
+                    <a href="https://github.com/suzal69/QA-Portfolio" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#9a6240] hover:text-[#b47b56] transition-colors">
+                        View Repository
+                        <span aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
 
             <!-- Database Portfolio Items -->
             @php $idx = 1; @endphp
             @forelse($items as $item)
-                @php
-                    $imageMap = ['Ecommerce' => 'ecommerce.jpg', 'Scraper' => 'scraper.png', 'Hostel' => 'hostel.png'];
-                    $cardImage = 'portfolio.jpg';
-                    foreach ($imageMap as $keyword => $file) {
-                        if (stripos($item->title, $keyword) !== false) { $cardImage = $file; break; }
-                    }
-                @endphp
+                @php $cardImageUrl = $item->imageUrl(); @endphp
                 <div x-show="(selectedCategory === 'all' || selectedCategory === '{{ $item->category }}') && (showAll || {{ $idx }} < 6)" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
-                    <img src="{{ asset('images/' . $cardImage) }}" alt="{{ $item->title }}" class="w-full h-40 object-cover rounded-xl mb-4">
-                    <div class="px-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-2 gap-y-1.5 mb-2">
+                    @if($cardImageUrl)
+                        <img src="{{ $cardImageUrl }}" alt="{{ $item->title }}" class="w-full h-40 object-cover rounded-xl mb-4" loading="lazy">
+                    @else
+                        <div class="mb-4 flex h-40 items-center justify-center rounded-xl border border-dashed border-[#d8d0c3] bg-[#faf8f5] px-4 text-center text-[10px] font-bold uppercase tracking-[0.22em] text-stone-400">
+                            Preview coming soon
+                        </div>
+                    @endif
+                    <div class="mb-2 flex min-h-[1.75rem] flex-col gap-y-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-x-2">
                         <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">{{ $categoryLabels[$item->category] ?? 'Project' }}</span>
                         @if($item->github_url || $item->live_url)
                             <div class="flex items-center gap-2">
@@ -248,9 +256,9 @@
                             </div>
                         @endif
                     </div>
-                    <div class="h-full p-8 flex flex-col">
+                    <div class="flex flex-col">
                         <h4 class="text-xl font-black text-stone-900 tracking-tight mb-3 group-hover:text-[#b47b56] transition-colors duration-300">{{ $item->title }}</h4>
-                        <p class="text-stone-600 text-sm leading-relaxed mb-4 group-hover:text-stone-700 transition-colors duration-300">{{ Str::limit($item->description, 150) }}</p>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4 line-clamp-3 group-hover:text-stone-700 transition-colors duration-300">{{ Str::limit($item->description, 150) }}</p>
                         <div class="flex flex-wrap gap-2 mt-auto">
                             @foreach(array_slice(explode(',', $item->tech_stack), 0, 5) as $tech)
                                 <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">{{ trim($tech) }}</span>
@@ -465,8 +473,60 @@
         </div>
     </section>
 
+    <!-- Experience, Education & Teaching Timeline -->
+    @if($timeline->isNotEmpty())
+        <section id="experience" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#e2dbd0]">
+            <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-12">
+                <div>
+                    <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Experience</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Experience, Education &amp; Teaching</h2>
+                    <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
+                </div>
+                <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
+                    The roles, study, and teaching that shape how I approach software quality.
+                </p>
+            </div>
+
+            <ol class="relative ml-2 sm:ml-3 space-y-5 sm:space-y-6 border-l border-[#d8d0c3] pl-6 sm:pl-10">
+                @foreach($timeline as $entry)
+                    <li class="relative">
+                        <span class="absolute -left-[1.875rem] top-7 h-3 w-3 rounded-full border-2 border-[#faf8f5] bg-[#b47b56] sm:-left-[2.875rem]" aria-hidden="true"></span>
+                        <div class="rounded-[1.5rem] border border-[#d8d0c3] bg-white p-5 sm:p-6 shadow-sm transition-all duration-200 hover:border-[#b47b56]/60 hover:shadow-md">
+                            <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+                                <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-0.5 text-[#8c5838]">{{ \App\Models\TimelineEntry::KINDS[$entry->kind] ?? ucfirst($entry->kind) }}</span>
+                                @if($entry->period)
+                                    <span class="text-stone-500">{{ $entry->period }}</span>
+                                @endif
+                            </div>
+                            <h3 class="mt-2 text-lg sm:text-xl font-bold text-stone-900">{{ $entry->title }}</h3>
+                            @if($entry->organization || $entry->location)
+                                <p class="mt-0.5 text-sm font-medium text-[#9a6240]">
+                                    {{ $entry->organization }}@if($entry->organization && $entry->location) · @endif{{ $entry->location }}
+                                </p>
+                            @endif
+                            @if($entry->description)
+                                <p class="mt-2 text-sm text-stone-600 leading-relaxed">{{ $entry->description }}</p>
+                            @endif
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
+        </section>
+    @endif
+
     <!-- What I Do & How I Test -->
     <section id="capabilities" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#f5f1ea] border-t border-[#e2dbd0]">
+        <div class="mb-12 flex flex-col gap-4 md:flex-row md:justify-between md:items-end">
+            <div>
+                <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Capabilities</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">QA &amp; Test Automation First, Full-Stack Depth Behind It</h2>
+                <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
+            </div>
+            <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
+                I lead with testing and automation. Laravel development is the supporting depth that helps me isolate root causes and verify fixes.
+            </p>
+        </div>
+
         <div x-data="{ activeCap: 1 }" class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             <!-- Left: Cross-fading preview card -->
@@ -513,6 +573,7 @@
                         <div class="w-16 h-16 rounded-full bg-[#f2eee8] flex items-center justify-center mb-4">
                             <span class="text-[#9a6240] text-xl">⚡</span>
                         </div>
+                        <span class="mb-2 inline-flex items-center rounded-full border border-[#e5dfd5] bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-400">Supporting depth</span>
                         <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_03_title', 'Full-Stack Laravel Development') }}</h4>
                         <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_03_desc', 'I build and maintain the Laravel applications I test: Eloquent models, relational schemas, and API endpoints. This development background helps me isolate root causes and verify fixes end to end.') }}</p>
                     </div>
@@ -553,7 +614,7 @@
                             <span class="text-xs font-black text-[#9a6240]">03</span>
                             <span class="text-sm font-semibold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ \App\Models\SiteContent::get('cap_03_title', 'FULL-STACK LARAVEL DEVELOPMENT') }}</span>
                         </div>
-                        <span class="text-xs text-stone-600">Click to expand</span>
+                        <span class="text-xs text-stone-400">Supporting depth</span>
                     </div>
                 </div>
             </div>
@@ -562,7 +623,9 @@
     </section>
 
     <!-- Closing CTA & Footer -->
-    <section class="py-16 border-t border-[#e2dbd0] bg-[#ebe5da]">
+    <section id="contact" class="scroll-mt-24 py-16 border-t border-[#e2dbd0] bg-[#ebe5da]"
+             x-data="{ contactOpen: {{ ($errors->hasAny(['name', 'email', 'subject', 'message']) || session('contact_sent')) ? 'true' : 'false' }} }"
+             @keydown.escape.window="contactOpen = false">
         <!-- Marquee Ticker Divider -->
         <div class="overflow-hidden whitespace-nowrap animate-marquee px-4 sm:px-6 lg:px-8">
             <span class="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#9a6240]">
@@ -579,9 +642,94 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-            <a href="mailto:sthapitsuzal@gmail.com" class="inline-flex items-center justify-center rounded-full border border-[#d6cfc4] bg-white/80 px-8 py-4 text-[#171717] text-base font-bold whitespace-nowrap hover:bg-[#f2eee8] hover:border-[#b47b56]/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50">
+            <button type="button"
+                    @click="contactOpen = true; $nextTick(() => $refs.contactFirst?.focus())"
+                    class="inline-flex items-center justify-center rounded-full border border-[#d6cfc4] bg-white/80 px-8 py-4 text-[#171717] text-base font-bold whitespace-nowrap hover:bg-[#f2eee8] hover:border-[#b47b56]/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50">
                 {{ \App\Models\SiteContent::get('cta_primary', 'CONTACT ME') }}
-            </a>
+            </button>
+            <p class="mt-4 text-sm text-stone-500">
+                Or email <a href="mailto:sthapitsuzal@gmail.com" class="text-[#9a6240] hover:text-[#b47b56] underline">sthapitsuzal@gmail.com</a>
+            </p>
+        </div>
+
+        <!-- Contact modal -->
+        <div x-show="contactOpen" x-cloak
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-6"
+             role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+            <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm" @click="contactOpen = false" aria-hidden="true"></div>
+            <div class="relative w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-[1.5rem] sm:rounded-[1.5rem] border border-[#d8d0c3] bg-[#faf8f5] shadow-xl">
+                <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-5 py-4 backdrop-blur-md sm:px-6">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a6240]">/ Contact</p>
+                        <h3 id="contact-modal-title" class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">Let's build better software</h3>
+                    </div>
+                    <button type="button" x-ref="contactClose" @click="contactOpen = false" aria-label="Close contact form"
+                            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-[#f2eee8] hover:text-[#9a6240] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                @if(session('contact_sent'))
+                    <div class="px-5 py-10 text-center sm:px-6" role="status">
+                        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#b47b56]/15 text-[#9a6240]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                        </span>
+                        <h4 class="mt-4 text-xl font-bold text-stone-900">Thanks for reaching out</h4>
+                        <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-600">Your message is in my inbox. I'll get back to you as soon as I can.</p>
+                        <button type="button" @click="contactOpen = false" class="mt-6 inline-flex items-center justify-center rounded-full bg-[#171717] px-6 py-3 text-sm font-bold text-[#faf8f5] hover:bg-[#2c2a29] transition-colors focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50">
+                            Close
+                        </button>
+                    </div>
+                @else
+                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-4 px-5 py-5 sm:px-6 sm:py-6">
+                        @csrf
+                        <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <x-input-label for="contact_name" :value="__('Name')" />
+                                <x-text-input id="contact_name" x-ref="contactFirst" name="name" type="text" :value="old('name')" required autocomplete="name" placeholder="Your name" />
+                                <x-input-error :messages="$errors->get('name')" class="mt-1" />
+                            </div>
+                            <div>
+                                <x-input-label for="contact_email" :value="__('Email')" />
+                                <x-text-input id="contact_email" name="email" type="email" :value="old('email')" required autocomplete="email" placeholder="you@example.com" />
+                                <x-input-error :messages="$errors->get('email')" class="mt-1" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <x-input-label for="contact_subject" :value="__('Subject')" />
+                            <x-text-input id="contact_subject" name="subject" type="text" :value="old('subject')" required placeholder="QA role, project, or collaboration" />
+                            <x-input-error :messages="$errors->get('subject')" class="mt-1" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="contact_message" :value="__('Message')" />
+                            <textarea id="contact_message" name="message" rows="5" required placeholder="Tell me a little about what you have in mind..." class="block w-full border border-[#d8d0c3] bg-white text-stone-900 rounded-md shadow-sm placeholder-stone-400 focus:border-[#b47b56] focus:ring-[#b47b56] focus:outline-none transition-colors duration-200">{{ old('message') }}</textarea>
+                            <x-input-error :messages="$errors->get('message')" class="mt-1" />
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <p class="text-xs text-stone-500">Usually replies within a day or two.</p>
+                            <x-primary-button>Send Message</x-primary-button>
+                        </div>
+                    </form>
+                @endif
+            </div>
         </div>
 
         <footer class="border-t border-[#d4cbbd] py-8 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-stone-600 bg-[#e3ddd2]">

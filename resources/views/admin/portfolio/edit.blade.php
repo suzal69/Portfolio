@@ -103,11 +103,10 @@
                     <div>
                         <x-input-label for="image" :value="__('Upload New Project Image (Optional)')" />
                         <input id="image" type="file" name="image" class="block mt-1 w-full text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#b47b56] file:text-white hover:file:bg-[#9a6240]">
-                        @if ($portfolioItem->image_path)
+                        @if ($currentImageUrl = $portfolioItem->imageUrl())
                             <div class="mt-4">
                                 <label class="block font-medium text-sm text-stone-500">Current Image:</label>
-                                @php $imageUrl = Str::startsWith($portfolioItem->image_path, 'http') ? $portfolioItem->image_path : asset('storage/' . $portfolioItem->image_path); @endphp
-                                <img src="{{ $imageUrl }}" alt="{{ $portfolioItem->title }}" class="mt-2 h-32 w-auto rounded-md border border-[#d8d0c3]">
+                                <img src="{{ $currentImageUrl }}" alt="{{ $portfolioItem->title }}" class="mt-2 h-32 w-auto rounded-md border border-[#d8d0c3]">
                             </div>
                         @endif
                     </div>

@@ -1,15 +1,19 @@
 <?php
 
 use App\Http\Controllers\BugReportController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\PortfolioItemController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SiteContentController;
+use App\Http\Controllers\TimelineEntryController;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes
 Route::get('/', [PortfolioItemController::class, 'publicIndex'])->name('home');
 Route::get('/portfolio/{portfolioItem}', [PortfolioItemController::class, 'publicShow'])->name('portfolio.show');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 // Authenticated admin area (/admin/*)
 Route::middleware('auth')->prefix('admin')->group(function () {
@@ -25,6 +29,13 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 
     // Bug Report Management
     Route::resource('bugs', BugReportController::class)->names('bugs')->except('show');
+
+    // Timeline Management
+    Route::resource('timeline', TimelineEntryController::class)->names('timeline')->except('show');
+
+    // Contact Inbox
+    Route::resource('messages', ContactMessageController::class)->names('messages')->only(['index', 'show', 'destroy']);
+    Route::patch('messages/{message}/read', [ContactMessageController::class, 'markRead'])->name('messages.read');
 
     // Project Management
     Route::resource('projects', ProjectController::class);
