@@ -10,6 +10,15 @@ class PortfolioItem extends Model
 {
     use HasFactory;
 
+    /**
+     * Category keys and their public labels.
+     */
+    public const CATEGORIES = [
+        'qa' => 'QA Case Study',
+        'full-stack' => 'Full-Stack',
+        'data' => 'Python & Data',
+    ];
+
     protected $fillable = [
         'title',
         'description',

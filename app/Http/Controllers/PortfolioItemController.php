@@ -7,27 +7,33 @@ use App\Models\PortfolioItem;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PortfolioItemController extends Controller
 {
     /**
      * Validation rules shared by the store and update actions.
+     *
+     * @return array<string, mixed>
      */
-    private const RULES = [
-        'title'       => 'required|max:255',
-        'description' => 'required',
-        'tech_stack'  => 'required',
-        'live_url'    => 'nullable|url',
-        'github_url'  => 'nullable|url',
-        'image_url'   => 'nullable|url',
-        'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048|exclude_if:image_url,null',
-        'category'       => 'required|in:qa,full-stack,data',
-        'testing_types'  => 'nullable|string|max:255',
-        'testing_scope'  => 'nullable|string',
-        'outcome'        => 'nullable|string',
-        'coverage_matrix' => 'nullable|string|max:4000',
-    ];
+    private function rules(): array
+    {
+        return [
+            'title'       => 'required|max:255',
+            'description' => 'required',
+            'tech_stack'  => 'required',
+            'live_url'    => 'nullable|url',
+            'github_url'  => 'nullable|url',
+            'image_url'   => 'nullable|url',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048|exclude_if:image_url,null',
+            'category'       => ['required', Rule::in(array_keys(PortfolioItem::CATEGORIES))],
+            'testing_types'  => 'nullable|string|max:255',
+            'testing_scope'  => 'nullable|string',
+            'outcome'        => 'nullable|string',
+            'coverage_matrix' => 'nullable|string|max:4000',
+        ];
+    }
 
     /**
      * Public page for visitors.
@@ -121,7 +127,7 @@ class PortfolioItemController extends Controller
      */
     private function validatedWithImage(Request $request, ?PortfolioItem $item = null): array
     {
-        $validated = $request->validate(self::RULES);
+        $validated = $request->validate($this->rules());
 
         if ($request->has('coverage_matrix')) {
             $validated['coverage_matrix'] = $this->parseCoverageMatrix($request->input('coverage_matrix'));

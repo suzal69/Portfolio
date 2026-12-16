@@ -22,7 +22,7 @@
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         @php
-            $categoryLabel = ['qa' => 'QA Case Study', 'full-stack' => 'Full-Stack Project', 'data' => 'Python & Data Project'][$portfolioItem->category] ?? 'Project';
+            $categoryLabel = \App\Models\PortfolioItem::CATEGORIES[$portfolioItem->category] ?? 'Project';
         @endphp
         <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240]">/ {{ $categoryLabel }}</span>
 
@@ -140,7 +140,7 @@
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#9a6240]">{{ $bug->bug_id }}</span>
                                         <x-severity-badge :severity="$bug->severity" />
-                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-500">{{ ucfirst(str_replace('-', ' ', $bug->status)) }}</span>
+                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-500">{{ $bug->statusLabel() }}</span>
                                     </div>
                                     <h3 class="mt-2 text-base font-semibold text-stone-900">{{ $bug->title }}</h3>
                                     <dl class="mt-3 space-y-2 text-sm text-stone-600">

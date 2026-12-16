@@ -40,4 +40,12 @@ class BugReport extends Model
     {
         return $this->belongsTo(PortfolioItem::class);
     }
+
+    /**
+     * Human-readable status label, e.g. "in progress".
+     */
+    public function statusLabel(): string
+    {
+        return ucfirst(str_replace('-', ' ', $this->status));
+    }
 }

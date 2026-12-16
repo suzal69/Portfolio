@@ -33,7 +33,7 @@
                             </div>
 
                             <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500">
-                                <span>Status: <span class="font-medium text-stone-600">{{ ucfirst(str_replace('-', ' ', $bug->status)) }}</span></span>
+                                <span>Status: <span class="font-medium text-stone-600">{{ $bug->statusLabel() }}</span></span>
                                 <span>{{ $bug->is_public ? 'Public' : 'Hidden' }}</span>
                                 @if($bug->portfolioItem)
                                     <span class="truncate">Linked: {{ $bug->portfolioItem->title }}</span>
@@ -82,7 +82,7 @@
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <x-severity-badge :severity="$bug->severity" />
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-stone-600">{{ ucfirst(str_replace('-', ' ', $bug->status)) }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-stone-600">{{ $bug->statusLabel() }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
                                         @if($bug->is_public)
                                             <span class="text-[#b47b56]">Public</span>

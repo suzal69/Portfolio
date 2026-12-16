@@ -48,7 +48,7 @@
                             <div>
                                 <x-input-label for="category" :value="__('Category')" />
                                 <select id="category" name="category">
-                                    @foreach(['qa' => 'QA Case Study', 'full-stack' => 'Full-Stack', 'data' => 'Python & Data'] as $value => $label)
+                                    @foreach(\App\Models\PortfolioItem::CATEGORIES as $value => $label)
                                         <option value="{{ $value }}" @selected(old('category', 'qa') === $value)>{{ $label }}</option>
                                     @endforeach
                                 </select>

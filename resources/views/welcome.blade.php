@@ -159,9 +159,9 @@
     <!-- Featured Work Showcase -->
     @php $totalProjects = 1 + count($items ?? []); @endphp
     @php
-        $categoryLabels = ['qa' => 'QA Case Study', 'full-stack' => 'Full-Stack', 'data' => 'Python & Data'];
+        $categoryLabels = \App\Models\PortfolioItem::CATEGORIES;
     @endphp
-    <section id="projects" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#f5f1ea] border-t border-[#e2dbd0]" x-data="{ showAll: false, filter: 'all' }">
+    <section id="projects" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#f5f1ea] border-t border-[#e2dbd0]" x-data="{ showAll: false, selectedCategory: 'all' }">
         <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-10">
             <div>
                 <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Portfolio</span>
@@ -178,9 +178,9 @@
         <div class="mb-10 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
             @foreach(['all' => 'All', 'qa' => 'QA Automation', 'full-stack' => 'Full-Stack', 'data' => 'Python & Data'] as $filterKey => $filterLabel)
                 <button type="button"
-                        @click="filter = '{{ $filterKey }}'"
-                        :aria-pressed="filter === '{{ $filterKey }}'"
-                        :class="filter === '{{ $filterKey }}' ? 'bg-[#171717] text-[#faf8f5] border-[#171717]' : 'bg-white/80 text-stone-600 border-[#d6cfc4] hover:border-[#b47b56]/60 hover:text-[#9a6240]'"
+                        @click="selectedCategory = '{{ $filterKey }}'"
+                        :aria-pressed="selectedCategory === '{{ $filterKey }}'"
+                        :class="selectedCategory === '{{ $filterKey }}' ? 'bg-[#171717] text-[#faf8f5] border-[#171717]' : 'bg-white/80 text-stone-600 border-[#d6cfc4] hover:border-[#b47b56]/60 hover:text-[#9a6240]'"
                         class="rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors">
                     {{ $filterLabel }}
                 </button>
@@ -189,7 +189,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Featured QA-Portfolio GitHub Repo -->
-            <div x-show="filter === 'all' || filter === 'qa'" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
+            <div x-show="selectedCategory === 'all' || selectedCategory === 'qa'" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
                 <img src="{{ asset('images/portfolio.jpg') }}" alt="QA-Portfolio" class="w-full h-40 object-cover rounded-xl mb-4">
                 <div class="px-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-2 gap-y-1.5 mb-2">
                     <div class="flex items-center gap-x-1.5">
@@ -226,7 +226,7 @@
                         if (stripos($item->title, $keyword) !== false) { $cardImage = $file; break; }
                     }
                 @endphp
-                <div x-show="(filter === 'all' || filter === '{{ $item->category }}') && (showAll || {{ $idx }} < 6)" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
+                <div x-show="(selectedCategory === 'all' || selectedCategory === '{{ $item->category }}') && (showAll || {{ $idx }} < 6)" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
                     <img src="{{ asset('images/' . $cardImage) }}" alt="{{ $item->title }}" class="w-full h-40 object-cover rounded-xl mb-4">
                     <div class="px-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-2 gap-y-1.5 mb-2">
                         <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">{{ $categoryLabels[$item->category] ?? 'Project' }}</span>
@@ -286,10 +286,12 @@
                 'id', 'bug_id', 'title', 'severity', 'priority', 'environment',
                 'preconditions', 'steps', 'expected', 'actual', 'status', 'evidence_path',
             ]));
-            $severityFilters = ['all' => 'All', 'critical' => 'Critical', 'high' => 'High', 'medium' => 'Medium', 'low' => 'Low'];
+            $severityFilters = collect(['all' => 'All'])
+                ->merge(collect(\App\Models\BugReport::SEVERITIES)->mapWithKeys(fn ($severity) => [$severity => ucfirst($severity)]))
+                ->all();
         @endphp
         <section id="bugs" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#e2dbd0]"
-                 x-data="{ filter: 'all', active: null, bugs: {{ Js::from($bugPayload) }} }"
+                 x-data="{ selectedSeverity: 'all', showAllBugs: false, active: null, bugs: {{ Js::from($bugPayload) }}, label(value) { return value ? value.replace('-', ' ') : ''; } }"
                  @keydown.escape.window="active = null">
             <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-10">
                 <div>
@@ -305,19 +307,21 @@
             <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter bugs by severity">
                 @foreach($severityFilters as $severityKey => $severityLabel)
                     <button type="button"
-                            @click="filter = '{{ $severityKey }}'"
-                            :aria-pressed="filter === '{{ $severityKey }}'"
-                            :class="filter === '{{ $severityKey }}' ? 'bg-[#171717] text-[#faf8f5] border-[#171717]' : 'bg-white/80 text-stone-600 border-[#d6cfc4] hover:border-[#b47b56]/60 hover:text-[#9a6240]'"
+                            @click="selectedSeverity = '{{ $severityKey }}'"
+                            :aria-pressed="selectedSeverity === '{{ $severityKey }}'"
+                            :class="selectedSeverity === '{{ $severityKey }}' ? 'bg-[#171717] text-[#faf8f5] border-[#171717]' : 'bg-white/80 text-stone-600 border-[#d6cfc4] hover:border-[#b47b56]/60 hover:text-[#9a6240]'"
                             class="rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors">
                         {{ $severityLabel }}
                     </button>
                 @endforeach
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div id="bug-report-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 @foreach($bugs as $bug)
                     <button type="button"
-                            x-show="filter === 'all' || filter === '{{ $bug->severity }}'"
+                            x-show="selectedSeverity === 'all'
+                                ? (showAllBugs || {{ $loop->index }} < 4)
+                                : selectedSeverity === '{{ $bug->severity }}'"
                             @click="active = bugs.find(b => b.id === {{ $bug->id }}); $nextTick(() => $refs.bugClose?.focus())"
                             aria-haspopup="dialog"
                             class="group flex w-full flex-col rounded-[1.5rem] border border-[#d8d0c3] bg-white p-5 sm:p-6 text-left shadow-sm transition-all duration-200 hover:border-[#b47b56]/60 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50">
@@ -327,12 +331,24 @@
                         </div>
                         <h3 class="mt-3 text-base sm:text-lg font-bold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ $bug->title }}</h3>
                         <div class="mt-auto flex w-full items-center justify-between gap-3 pt-5 text-[10px] font-semibold uppercase tracking-wider text-stone-500">
-                            <span>{{ ucfirst(str_replace('-', ' ', $bug->status)) }}</span>
+                            <span>{{ $bug->statusLabel() }}</span>
                             <span class="inline-flex items-center gap-1 text-[#9a6240] group-hover:text-[#b47b56]">View report <span aria-hidden="true">→</span></span>
                         </div>
                     </button>
                 @endforeach
             </div>
+
+            @if($bugs->count() > 4)
+                <div class="mt-8 flex justify-center" x-show="selectedSeverity === 'all'">
+                    <button type="button"
+                            x-on:click="showAllBugs = !showAllBugs"
+                            x-text="showAllBugs ? 'Show Less Bugs' : 'Show More Bugs'"
+                            :aria-expanded="showAllBugs ? 'true' : 'false'"
+                            aria-controls="bug-report-grid"
+                            class="inline-flex items-center justify-center rounded-full bg-[#171717] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#2c2a29] whitespace-nowrap transition-colors duration-300">
+                    </button>
+                </div>
+            @endif
 
             <!-- Bug detail modal -->
             <div x-show="active" x-cloak
@@ -352,7 +368,7 @@
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#9a6240]" x-text="active.bug_id"></span>
                                     <span class="inline-flex items-center rounded-full border border-[#9a6240] bg-[#9a6240] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#faf8f5]" x-text="active.severity"></span>
-                                    <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-500" x-text="active.status.replace('-', ' ')"></span>
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-500" x-text="label(active.status)"></span>
                                 </div>
                                 <button type="button" x-ref="bugClose" @click="active = null" aria-label="Close bug report"
                                         class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-[#f2eee8] hover:text-[#9a6240] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50 transition-colors">
@@ -372,7 +388,7 @@
                                     </div>
                                     <div>
                                         <dt class="uppercase tracking-wider text-stone-400">Status</dt>
-                                        <dd class="mt-0.5 font-semibold text-stone-700" x-text="active.status.replace('-', ' ')"></dd>
+                                        <dd class="mt-0.5 font-semibold text-stone-700" x-text="label(active.status)"></dd>
                                     </div>
                                     <div class="col-span-2 sm:col-span-1">
                                         <dt class="uppercase tracking-wider text-stone-400">Environment</dt>
