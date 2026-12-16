@@ -21,7 +21,10 @@
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240]">/ Project</span>
+        @php
+            $categoryLabel = ['qa' => 'QA Case Study', 'full-stack' => 'Full-Stack Project', 'data' => 'Python & Data Project'][$portfolioItem->category] ?? 'Project';
+        @endphp
+        <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240]">/ {{ $categoryLabel }}</span>
 
         <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900 leading-tight">
             {{ $portfolioItem->title }}
@@ -65,9 +68,101 @@
             </div>
         @endif
 
-        <div class="mt-10 prose prose-stone max-w-none">
-            <p class="text-stone-600 text-base sm:text-lg leading-relaxed whitespace-pre-line">{{ $portfolioItem->description }}</p>
+        <div class="mt-10">
+            <h2 class="text-xs font-bold uppercase tracking-[0.22em] text-[#9a6240]">Overview</h2>
+            <p class="mt-3 text-stone-600 text-base sm:text-lg leading-relaxed whitespace-pre-line">{{ $portfolioItem->description }}</p>
         </div>
+
+        @php
+            $linkedBugs = $portfolioItem->bugs->where('is_public', true);
+            $hasCaseStudy = $portfolioItem->testing_types
+                || $portfolioItem->testing_scope
+                || !empty($portfolioItem->coverage_matrix)
+                || $portfolioItem->outcome
+                || $linkedBugs->isNotEmpty();
+        @endphp
+
+        @if($hasCaseStudy)
+            <div class="mt-12 border-t border-[#e2dbd0] pt-10" aria-label="QA case study details">
+
+                @if($portfolioItem->testing_types || $portfolioItem->testing_scope)
+                    <section>
+                        <h2 class="text-xs font-bold uppercase tracking-[0.22em] text-[#9a6240]">Testing Scope &amp; Types</h2>
+                        @if($portfolioItem->testing_types)
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                @foreach(explode(',', $portfolioItem->testing_types) as $type)
+                                    <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">{{ trim($type) }}</span>
+                                @endforeach
+                            </div>
+                        @endif
+                        @if($portfolioItem->testing_scope)
+                            <p class="mt-4 text-sm sm:text-base text-stone-600 leading-relaxed whitespace-pre-line">{{ $portfolioItem->testing_scope }}</p>
+                        @endif
+                    </section>
+                @endif
+
+                @if(!empty($portfolioItem->coverage_matrix))
+                    <section class="mt-10">
+                        <h2 class="text-xs font-bold uppercase tracking-[0.22em] text-[#9a6240]">Test Coverage Matrix</h2>
+                        <div class="mt-4 overflow-hidden rounded-2xl border border-[#d8d0c3] bg-white">
+                            @foreach($portfolioItem->coverage_matrix as $row)
+                                @php
+                                    $row = is_array($row) ? $row : [];
+                                    $status = strtolower($row['status'] ?? '');
+                                    $statusClass = $status === 'failed'
+                                        ? 'bg-[#9a6240] text-[#faf8f5] border-[#9a6240]'
+                                        : ($status === 'partial'
+                                            ? 'bg-[#f2eee8] text-stone-600 border-[#e5dfd5]'
+                                            : 'bg-[#b47b56]/15 text-[#8c5838] border-[#b47b56]/40');
+                                @endphp
+                                <div class="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-start sm:gap-4 {{ !$loop->last ? 'border-b border-[#e5dfd5]' : '' }}">
+                                    <span class="w-full sm:w-40 sm:shrink-0 text-xs font-bold uppercase tracking-wider text-stone-900">{{ $row['area'] ?? 'Area' }}</span>
+                                    @if(!empty($row['status']))
+                                        <span class="inline-flex w-fit items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ $statusClass }}">
+                                            {{ $row['status'] }}
+                                        </span>
+                                    @endif
+                                    @if(!empty($row['notes']))
+                                        <span class="text-sm text-stone-600 leading-relaxed">{{ $row['notes'] }}</span>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+
+                @if($linkedBugs->isNotEmpty())
+                    <section class="mt-10">
+                        <h2 class="text-xs font-bold uppercase tracking-[0.22em] text-[#9a6240]">Linked Bugs Found</h2>
+                        <div class="mt-4 space-y-3">
+                            @foreach($linkedBugs as $bug)
+                                <article class="rounded-2xl border border-[#d8d0c3] bg-white p-5 shadow-sm">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#9a6240]">{{ $bug->bug_id }}</span>
+                                        <x-severity-badge :severity="$bug->severity" />
+                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-500">{{ ucfirst(str_replace('-', ' ', $bug->status)) }}</span>
+                                    </div>
+                                    <h3 class="mt-2 text-base font-semibold text-stone-900">{{ $bug->title }}</h3>
+                                    <dl class="mt-3 space-y-2 text-sm text-stone-600">
+                                        <div><dt class="inline font-semibold text-stone-700">Expected:</dt> <dd class="inline">{{ $bug->expected }}</dd></div>
+                                        <div><dt class="inline font-semibold text-stone-700">Actual:</dt> <dd class="inline">{{ $bug->actual }}</dd></div>
+                                    </dl>
+                                </article>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+
+                @if($portfolioItem->outcome)
+                    <section class="mt-10">
+                        <h2 class="text-xs font-bold uppercase tracking-[0.22em] text-[#9a6240]">Final Outcome</h2>
+                        <div class="mt-4 rounded-2xl border border-[#d8d0c3] border-l-4 border-l-[#b47b56] bg-[#f5f1ea] p-5 sm:p-6">
+                            <p class="text-sm sm:text-base text-stone-700 leading-relaxed whitespace-pre-line">{{ $portfolioItem->outcome }}</p>
+                        </div>
+                    </section>
+                @endif
+            </div>
+        @endif
     </main>
 
     <footer class="border-t border-[#d4cbbd] bg-[#e3ddd2] py-8 px-4 sm:px-6 lg:px-8">

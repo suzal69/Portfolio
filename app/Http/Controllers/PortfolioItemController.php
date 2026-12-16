@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BugReport;
 use App\Models\PortfolioItem;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,6 +22,11 @@ class PortfolioItemController extends Controller
         'github_url'  => 'nullable|url',
         'image_url'   => 'nullable|url',
         'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048|exclude_if:image_url,null',
+        'category'       => 'required|in:qa,full-stack,data',
+        'testing_types'  => 'nullable|string|max:255',
+        'testing_scope'  => 'nullable|string',
+        'outcome'        => 'nullable|string',
+        'coverage_matrix' => 'nullable|string|max:4000',
     ];
 
     /**
@@ -30,7 +36,11 @@ class PortfolioItemController extends Controller
     {
         $items = PortfolioItem::latest()->get();
 
-        return view('welcome', compact('items'));
+        $bugs = BugReport::where('is_public', true)->get()
+            ->sortBy(fn (BugReport $bug) => array_search($bug->severity, BugReport::SEVERITIES, true))
+            ->values();
+
+        return view('welcome', compact('items', 'bugs'));
     }
 
     /**
@@ -38,6 +48,8 @@ class PortfolioItemController extends Controller
      */
     public function publicShow(PortfolioItem $portfolioItem): View
     {
+        $portfolioItem->load('bugs');
+
         return view('portfolio.show', compact('portfolioItem'));
     }
 
@@ -111,6 +123,10 @@ class PortfolioItemController extends Controller
     {
         $validated = $request->validate(self::RULES);
 
+        if ($request->has('coverage_matrix')) {
+            $validated['coverage_matrix'] = $this->parseCoverageMatrix($request->input('coverage_matrix'));
+        }
+
         if ($request->filled('image_url')) {
             $this->deleteImage($item);
             $validated['image_path'] = $request->input('image_url');
@@ -130,5 +146,30 @@ class PortfolioItemController extends Controller
         if ($item?->image_path) {
             Storage::disk('public')->delete($item->image_path);
         }
+    }
+
+    /**
+     * Convert "Area | Status | Notes" lines into a structured coverage matrix.
+     *
+     * @return array<int, array{area: string, status: string, notes: string}>|null
+     */
+    private function parseCoverageMatrix(?string $text): ?array
+    {
+        if (! is_string($text) || trim($text) === '') {
+            return null;
+        }
+
+        $rows = collect(preg_split('/\R/', $text))
+            ->map(fn (string $line) => array_map('trim', explode('|', $line)))
+            ->filter(fn (array $parts) => ($parts[0] ?? '') !== '')
+            ->map(fn (array $parts) => [
+                'area' => $parts[0] ?? '',
+                'status' => $parts[1] ?? '',
+                'notes' => $parts[2] ?? '',
+            ])
+            ->values()
+            ->all();
+
+        return $rows ?: null;
     }
 }

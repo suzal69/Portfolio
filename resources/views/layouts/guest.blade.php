@@ -14,16 +14,18 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-stone-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-[#faf8f5]">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-stone-900" />
-                </a>
-            </div>
+    <body class="font-sans text-stone-900 antialiased bg-[#faf8f5]">
+        <div class="min-h-screen flex flex-col px-4 py-8 sm:px-6 sm:py-12 bg-[#faf8f5]">
+            <div class="m-auto w-full max-w-md flex flex-col items-center">
+                <div class="shrink-0">
+                    <a href="/" aria-label="Back to the homepage">
+                        <x-application-logo class="w-16 h-16 sm:w-20 sm:h-20 fill-current text-stone-900" />
+                    </a>
+                </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg border border-[#d8d0c3]">
-                {{ $slot }}
+                <div class="w-full mt-6 sm:mt-8 px-5 py-6 sm:px-8 sm:py-8 bg-white shadow-md overflow-hidden rounded-2xl border border-[#d8d0c3]">
+                    {{ $slot }}
+                </div>
             </div>
         </div>
     </body>

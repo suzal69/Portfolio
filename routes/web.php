@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BugReportController;
 use App\Http\Controllers\PortfolioItemController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
@@ -21,6 +22,9 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 
     // Portfolio Management
     Route::resource('portfolio', PortfolioItemController::class)->names('portfolio')->except('show');
+
+    // Bug Report Management
+    Route::resource('bugs', BugReportController::class)->names('bugs')->except('show');
 
     // Project Management
     Route::resource('projects', ProjectController::class);

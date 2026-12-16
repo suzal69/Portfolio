@@ -1,26 +1,65 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-clip">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ \App\Models\SiteContent::get('site_title', 'Sujal Sthapit | QA & Full-Stack Engineer') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#faf8f5] text-stone-900 font-sans antialiased selection:bg-[#b47b56] selection:text-[#171717]">
+<body class="bg-[#faf8f5] text-stone-900 font-sans antialiased overflow-x-clip selection:bg-[#b47b56] selection:text-[#171717]">
+
+    @php
+        $cvPath = 'cv/Sujal-Sthapit-CV.pdf';
+        $cvAvailable = file_exists(public_path($cvPath));
+        $cvUrl = asset($cvPath);
+    @endphp
 
     <!-- Header / Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#d8d0c3] shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center">
-            <a href="{{ route('home') }}" class="font-bold text-base sm:text-lg tracking-wide text-stone-900">
+    <header x-data="{ open: false }"
+            @keydown.escape.window="open = false"
+            class="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#d8d0c3] shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center gap-4">
+            <a href="{{ route('home') }}" class="font-bold text-base sm:text-lg tracking-wide text-stone-900 shrink-0">
                 Sujal
             </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Primary">
                 <a href="{{ route('home') }}" class="text-stone-600 hover:text-[#9a6240] transition-colors">Home</a>
                 <a href="#about" class="text-stone-600 hover:text-[#9a6240] transition-colors">About</a>
                 <a href="#projects" class="text-stone-600 hover:text-[#9a6240] transition-colors">Portfolio</a>
                 <a href="#capabilities" class="text-stone-600 hover:text-[#9a6240] transition-colors">Capabilities</a>
             </nav>
+            <button type="button"
+                    @click="open = !open"
+                    :aria-expanded="open ? 'true' : 'false'"
+                    aria-controls="mobile-nav"
+                    aria-label="Toggle navigation menu"
+                    class="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50">
+                <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg x-show="open" x-cloak xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
         </div>
+
+        <!-- Mobile navigation panel -->
+        <nav id="mobile-nav" x-show="open" x-cloak
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2"
+             class="md:hidden border-t border-[#e5dfd5] bg-[#faf8f5]/95 backdrop-blur-md"
+             aria-label="Mobile">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-sm font-medium">
+                <a href="{{ route('home') }}" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Home</a>
+                <a href="#about" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">About</a>
+                <a href="#projects" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Portfolio</a>
+                <a href="#capabilities" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Capabilities</a>
+            </div>
+        </nav>
     </header>
 
     <!-- Hero Section -->
@@ -29,10 +68,17 @@
         <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[50%] bg-[#b47b56]/10 rounded-full blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[50%] bg-[#9a6240]/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div class="relative z-10 mb-6 sm:mb-8 flex justify-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#e5dfd5] bg-white/70 px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9a6240]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#b47b56]" aria-hidden="true"></span>
+                {{ \App\Models\SiteContent::get('hero_badge', 'Software QA & Automation Engineer') }}
+            </span>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-center">
             <!-- First name -->
-            <div class="lg:col-span-1 flex justify-end items-end">
-                <h1 class="text-6xl lg:text-8xl font-black uppercase tracking-tighter text-stone-900 leading-none">
+            <div class="lg:col-span-1 flex justify-center lg:justify-end items-end min-w-0">
+                <h1 class="max-w-full text-6xl lg:text-8xl font-black uppercase tracking-tighter text-stone-900 leading-none text-center lg:text-right">
                     {{ \App\Models\SiteContent::get('hero_name_first', 'SUJAL') }}
                 </h1>
             </div>
@@ -45,27 +91,39 @@
             </div>
 
             <!-- Last name -->
-            <div class="lg:col-span-1 flex justify-start items-end">
-                <h1 class="text-6xl lg:text-8xl font-black uppercase tracking-tighter text-stone-900 leading-none">
+            <div class="lg:col-span-1 flex justify-center lg:justify-start items-end min-w-0">
+                <h1 class="max-w-full text-6xl lg:text-8xl font-black uppercase tracking-tighter text-stone-900 leading-none text-center lg:text-left">
                     {{ \App\Models\SiteContent::get('hero_name_last', 'STHAPIT') }}
                 </h1>
             </div>
         </div>
 
         <!-- Metadata labels -->
-        <div class="relative z-10 mt-12 flex flex-col items-center gap-6">
-            <div class="flex items-center gap-6 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#9a6240]">
+        <div class="relative z-10 mt-10 sm:mt-12 flex flex-col items-center gap-6">
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#9a6240]">
                 <span>{{ \App\Models\SiteContent::get('hero_meta_1', 'QA & AUTOMATION ENGINEER') }}</span>
-                <span class="w-px h-3 bg-[#e5dfd5]"></span>
+                <span class="hidden sm:inline-block w-px h-3 bg-[#e5dfd5]"></span>
                 <span>{{ \App\Models\SiteContent::get('hero_meta_2', 'BASED IN KATHMANDU, NEPAL') }}</span>
             </div>
             <p class="text-stone-600 text-base sm:text-lg max-w-xl text-center leading-relaxed">
-                {{ \App\Models\SiteContent::get('hero_intro', "I’m Sujal Sthapit, a Software QA & Full-Stack Engineer. I specialize in test automation with Playwright and pytest, backend development with Laravel and PHP, and building reliable, well-tested web applications.") }}
+                {{ \App\Models\SiteContent::get('hero_intro', "I’m Sujal Sthapit, a Software QA & Automation Engineer. I test web applications end to end with Playwright and pytest, validate APIs and role-based permissions, and document defects with clear reproduction steps. My full-stack Laravel background helps me trace issues to their root cause and ship fixes that stay fixed.") }}
             </p>
-            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
                 <a href="#projects" class="inline-flex items-center justify-center rounded-full bg-[#171717] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#2c2a29] whitespace-nowrap transition-colors duration-300">
                     {{ \App\Models\SiteContent::get('hero_cta_primary', 'Explore Portfolio') }}
                 </a>
+                @if($cvAvailable)
+                    <a href="{{ $cvUrl }}" download class="inline-flex items-center justify-center gap-2 rounded-full bg-[#9a6240] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#b47b56] whitespace-nowrap transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                        </svg>
+                        {{ __('Download CV') }}
+                    </a>
+                @else
+                    <span aria-disabled="true" title="CV coming soon" class="inline-flex items-center justify-center gap-2 rounded-full border border-[#d6cfc4] bg-[#f2eee8] px-7 py-3.5 text-stone-400 text-base font-bold whitespace-nowrap cursor-not-allowed">
+                        {{ __('Download CV') }}
+                    </span>
+                @endif
                 <a href="#about" class="inline-flex items-center justify-center rounded-full border border-[#d6cfc4] bg-white/80 px-7 py-3.5 text-[#171717] text-base font-bold hover:bg-[#f2eee8] whitespace-nowrap transition-colors duration-300">
                     {{ \App\Models\SiteContent::get('hero_cta_secondary', 'About Me') }}
                 </a>
@@ -100,8 +158,11 @@
 
     <!-- Featured Work Showcase -->
     @php $totalProjects = 1 + count($items ?? []); @endphp
-    <section id="projects" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#f5f1ea] border-t border-[#e2dbd0]" x-data="{ showAll: false }">
-        <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-16">
+    @php
+        $categoryLabels = ['qa' => 'QA Case Study', 'full-stack' => 'Full-Stack', 'data' => 'Python & Data'];
+    @endphp
+    <section id="projects" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#f5f1ea] border-t border-[#e2dbd0]" x-data="{ showAll: false, filter: 'all' }">
+        <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-10">
             <div>
                 <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Portfolio</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
@@ -114,9 +175,21 @@
             </p>
         </div>
 
+        <div class="mb-10 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+            @foreach(['all' => 'All', 'qa' => 'QA Automation', 'full-stack' => 'Full-Stack', 'data' => 'Python & Data'] as $filterKey => $filterLabel)
+                <button type="button"
+                        @click="filter = '{{ $filterKey }}'"
+                        :aria-pressed="filter === '{{ $filterKey }}'"
+                        :class="filter === '{{ $filterKey }}' ? 'bg-[#171717] text-[#faf8f5] border-[#171717]' : 'bg-white/80 text-stone-600 border-[#d6cfc4] hover:border-[#b47b56]/60 hover:text-[#9a6240]'"
+                        class="rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors">
+                    {{ $filterLabel }}
+                </button>
+            @endforeach
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Featured QA-Portfolio GitHub Repo -->
-            <div x-show="showAll || 0 < 6" x-transition class="flex-1 min-w-[320px] min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
+            <div x-show="filter === 'all' || filter === 'qa'" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
                 <img src="{{ asset('images/portfolio.jpg') }}" alt="QA-Portfolio" class="w-full h-40 object-cover rounded-xl mb-4">
                 <div class="px-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-2 gap-y-1.5 mb-2">
                     <div class="flex items-center gap-x-1.5">
@@ -153,10 +226,10 @@
                         if (stripos($item->title, $keyword) !== false) { $cardImage = $file; break; }
                     }
                 @endphp
-                <div x-show="showAll || {{ $idx }} < 6" x-transition class="flex-1 min-w-[320px] min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
+                <div x-show="(filter === 'all' || filter === '{{ $item->category }}') && (showAll || {{ $idx }} < 6)" x-transition class="flex-1 min-w-0 min-h-[420px] group relative p-6 transition-all duration-200 overflow-hidden rounded-[2rem] border border-[#d8d0c3] bg-white shadow-sm hover:border-[#b47b56]/60 hover:shadow-md">
                     <img src="{{ asset('images/' . $cardImage) }}" alt="{{ $item->title }}" class="w-full h-40 object-cover rounded-xl mb-4">
                     <div class="px-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-2 gap-y-1.5 mb-2">
-                        <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">Featured</span>
+                        <span class="text-[10px] uppercase tracking-wider text-[#8c5838] font-semibold bg-[#f2eee8] px-2 py-1 rounded border border-[#e5dfd5]">{{ $categoryLabels[$item->category] ?? 'Project' }}</span>
                         @if($item->github_url || $item->live_url)
                             <div class="flex items-center gap-2">
                                 @if($item->github_url)
@@ -183,11 +256,15 @@
                                 <span class="rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8c5838]">{{ trim($tech) }}</span>
                             @endforeach
                         </div>
+                        <a href="{{ route('portfolio.show', $item) }}" class="mt-4 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#9a6240] hover:text-[#b47b56] transition-colors">
+                            {{ $item->category === 'qa' ? 'View Case Study' : 'View Project' }}
+                            <span aria-hidden="true">→</span>
+                        </a>
                     </div>
                 </div>
                 @php $idx++; @endphp
             @empty
-                <div class="flex-1 min-w-[320px] min-h-[420px] flex items-center justify-center rounded-[2rem] border border-[#e5dfd5] bg-[#f2eee8]">
+                <div class="flex-1 min-w-0 min-h-[420px] flex items-center justify-center rounded-[2rem] border border-[#e5dfd5] bg-[#f2eee8]">
                     <p class="text-stone-600 text-center">No projects added yet. Publish entries from the admin area when you are ready.</p>
                 </div>
             @endforelse
@@ -202,6 +279,142 @@
         @endif
     </section>
 
+    <!-- Bug Report Showcase -->
+    @if($bugs->isNotEmpty())
+        @php
+            $bugPayload = $bugs->map(fn ($bug) => collect($bug->toArray())->only([
+                'id', 'bug_id', 'title', 'severity', 'priority', 'environment',
+                'preconditions', 'steps', 'expected', 'actual', 'status', 'evidence_path',
+            ]));
+            $severityFilters = ['all' => 'All', 'critical' => 'Critical', 'high' => 'High', 'medium' => 'Medium', 'low' => 'Low'];
+        @endphp
+        <section id="bugs" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#e2dbd0]"
+                 x-data="{ filter: 'all', active: null, bugs: {{ Js::from($bugPayload) }} }"
+                 @keydown.escape.window="active = null">
+            <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-10">
+                <div>
+                    <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Bug Reports</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Bugs I've Found</h2>
+                    <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
+                </div>
+                <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
+                    Sanitized defects documented with severity, reproduction steps, and expected vs. actual results. Open a card to read the full report.
+                </p>
+            </div>
+
+            <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter bugs by severity">
+                @foreach($severityFilters as $severityKey => $severityLabel)
+                    <button type="button"
+                            @click="filter = '{{ $severityKey }}'"
+                            :aria-pressed="filter === '{{ $severityKey }}'"
+                            :class="filter === '{{ $severityKey }}' ? 'bg-[#171717] text-[#faf8f5] border-[#171717]' : 'bg-white/80 text-stone-600 border-[#d6cfc4] hover:border-[#b47b56]/60 hover:text-[#9a6240]'"
+                            class="rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors">
+                        {{ $severityLabel }}
+                    </button>
+                @endforeach
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                @foreach($bugs as $bug)
+                    <button type="button"
+                            x-show="filter === 'all' || filter === '{{ $bug->severity }}'"
+                            @click="active = bugs.find(b => b.id === {{ $bug->id }}); $nextTick(() => $refs.bugClose?.focus())"
+                            aria-haspopup="dialog"
+                            class="group flex w-full flex-col rounded-[1.5rem] border border-[#d8d0c3] bg-white p-5 sm:p-6 text-left shadow-sm transition-all duration-200 hover:border-[#b47b56]/60 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50">
+                        <div class="flex w-full items-center justify-between gap-3">
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#9a6240]">{{ $bug->bug_id }}</span>
+                            <x-severity-badge :severity="$bug->severity" />
+                        </div>
+                        <h3 class="mt-3 text-base sm:text-lg font-bold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ $bug->title }}</h3>
+                        <div class="mt-auto flex w-full items-center justify-between gap-3 pt-5 text-[10px] font-semibold uppercase tracking-wider text-stone-500">
+                            <span>{{ ucfirst(str_replace('-', ' ', $bug->status)) }}</span>
+                            <span class="inline-flex items-center gap-1 text-[#9a6240] group-hover:text-[#b47b56]">View report <span aria-hidden="true">→</span></span>
+                        </div>
+                    </button>
+                @endforeach
+            </div>
+
+            <!-- Bug detail modal -->
+            <div x-show="active" x-cloak
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 class="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-6"
+                 role="dialog" aria-modal="true" aria-labelledby="bug-modal-title">
+                <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm" @click="active = null" aria-hidden="true"></div>
+                <div class="relative w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-[1.5rem] sm:rounded-[1.5rem] border border-[#d8d0c3] bg-[#faf8f5] shadow-xl">
+                    <template x-if="active">
+                        <div>
+                            <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-5 py-4 backdrop-blur-md sm:px-6">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#9a6240]" x-text="active.bug_id"></span>
+                                    <span class="inline-flex items-center rounded-full border border-[#9a6240] bg-[#9a6240] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#faf8f5]" x-text="active.severity"></span>
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-500" x-text="active.status.replace('-', ' ')"></span>
+                                </div>
+                                <button type="button" x-ref="bugClose" @click="active = null" aria-label="Close bug report"
+                                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-[#f2eee8] hover:text-[#9a6240] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                        <path d="M6 6l12 12M18 6L6 18"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="space-y-5 px-5 py-5 text-sm text-stone-600 sm:px-6 sm:py-6">
+                                <h3 id="bug-modal-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900" x-text="active.title"></h3>
+
+                                <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-xl border border-[#e5dfd5] bg-white p-4 text-xs">
+                                    <div>
+                                        <dt class="uppercase tracking-wider text-stone-400">Priority</dt>
+                                        <dd class="mt-0.5 font-semibold text-stone-700" x-text="active.priority"></dd>
+                                    </div>
+                                    <div>
+                                        <dt class="uppercase tracking-wider text-stone-400">Status</dt>
+                                        <dd class="mt-0.5 font-semibold text-stone-700" x-text="active.status.replace('-', ' ')"></dd>
+                                    </div>
+                                    <div class="col-span-2 sm:col-span-1">
+                                        <dt class="uppercase tracking-wider text-stone-400">Environment</dt>
+                                        <dd class="mt-0.5 font-semibold text-stone-700" x-text="active.environment || 'Not specified'"></dd>
+                                    </div>
+                                </dl>
+
+                                <div>
+                                    <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6240]">Preconditions</h4>
+                                    <p class="mt-1.5 whitespace-pre-line" x-text="active.preconditions || 'None'"></p>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6240]">Steps to Reproduce</h4>
+                                    <p class="mt-1.5 whitespace-pre-line" x-text="active.steps"></p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="rounded-xl border border-[#e5dfd5] bg-white p-4">
+                                        <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6240]">Expected Result</h4>
+                                        <p class="mt-1.5 whitespace-pre-line" x-text="active.expected"></p>
+                                    </div>
+                                    <div class="rounded-xl border border-[#b47b56]/30 bg-[#b47b56]/5 p-4">
+                                        <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6240]">Actual Result</h4>
+                                        <p class="mt-1.5 whitespace-pre-line" x-text="active.actual"></p>
+                                    </div>
+                                </div>
+
+                                <div x-show="active.evidence_path">
+                                    <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6240]">Evidence</h4>
+                                    <a :href="active.evidence_path && active.evidence_path.startsWith('http') ? active.evidence_path : '/storage/' + active.evidence_path"
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="mt-1.5 inline-flex items-center gap-1 text-[#9a6240] hover:text-[#b47b56] underline">View evidence ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+    @endif
+
     <!-- About Me Section -->
     <section id="about" class="scroll-mt-24 py-24 sm:py-32 bg-[#ebe5da] border-t border-[#ddd4c5]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -210,11 +423,11 @@
                     <div>
                         <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240]">/ About Me</span>
                         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
-                            {{ \App\Models\SiteContent::get('about_heading', 'Engineered for reliability, performance, and clean maintainability.') }}
+                            {{ \App\Models\SiteContent::get('about_heading', 'Quality-first engineering, backed by full-stack depth.') }}
                         </h2>
                     </div>
                     <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl">
-                        {{ \App\Models\SiteContent::get('about_bio', 'With a background in Information Management (BIM), I bridge the gap between business logic and technical execution. From developing authenticated CRUD applications with Eloquent ORM to deploying live e-commerce solutions with custom analytics tracking, I focus on writing clean, maintainable code that delivers real-world value.') }}
+                        {{ \App\Models\SiteContent::get('about_bio', 'I’m a Software QA & Automation Engineer with a background in Information Management (BIM). I focus on software quality: writing Playwright and pytest automation, validating APIs and role-based permissions, and documenting defects with clear reproduction steps. Because I also build with Laravel, PHP, and PostgreSQL, I can trace an issue from the interface down to the database and verify the fix properly.') }}
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6">
                         <div class="p-4 rounded-[1.5rem] bg-white border border-[#d8d0c3] shadow-sm transition-all duration-200 hover:border-[#b47b56]/60 hover:shadow-md">
@@ -285,7 +498,7 @@
                             <span class="text-[#9a6240] text-xl">⚡</span>
                         </div>
                         <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_03_title', 'Full-Stack Laravel Development') }}</h4>
-                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_03_desc', 'Full-stack Laravel applications with Eloquent ORM, relational database design, and Python-driven backend logic.') }}</p>
+                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_03_desc', 'I build and maintain the Laravel applications I test: Eloquent models, relational schemas, and API endpoints. This development background helps me isolate root causes and verify fixes end to end.') }}</p>
                     </div>
                 </div>
             </div>
@@ -356,11 +569,16 @@
         </div>
 
         <footer class="border-t border-[#d4cbbd] py-8 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-stone-600 bg-[#e3ddd2]">
-            <p class="whitespace-nowrap">{{ \App\Models\SiteContent::get('footer_text', '© ' . date('Y') . ' Sujal Sthapit. Crafted with Laravel & Tailwind CSS.') }}</p>
-            <div class="flex flex-row items-center gap-6 whitespace-nowrap">
+            <p class="max-w-full text-center sm:text-left">{{ \App\Models\SiteContent::get('footer_text', '© ' . date('Y') . ' Sujal Sthapit. Crafted with Laravel & Tailwind CSS.') }}</p>
+            <div class="flex flex-row flex-wrap justify-center items-center gap-x-6 gap-y-2 sm:whitespace-nowrap">
                 <a href="https://github.com/suzal69" target="_blank" rel="noopener noreferrer" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">GitHub</a>
                 <a href="https://www.linkedin.com/in/suzal-sthapit" target="_blank" rel="noopener noreferrer" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">LinkedIn</a>
                 <a href="mailto:sthapitsuzal@gmail.com" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Email</a>
+                @if($cvAvailable)
+                    <a href="{{ $cvUrl }}" download class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Download CV</a>
+                @else
+                    <span class="text-stone-400" title="CV coming soon">Download CV</span>
+                @endif
             </div>
         </footer>
     </section>

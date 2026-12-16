@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
+        <div class="flex flex-wrap justify-between items-center gap-3">
             <h2 class="font-semibold text-xl text-stone-900 leading-tight">
                 {{ __('Manage Site Content') }}
             </h2>
@@ -10,9 +10,9 @@
         </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg p-6 border border-[#d8d0c3]">
+    <div class="py-8 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white shadow-sm rounded-lg p-4 sm:p-6 border border-[#d8d0c3]">
 
                 @if(session('success'))
                     <div class="mb-4 p-4 bg-[#b47b56]/10 border border-[#b47b56]/20 rounded-md text-[#b47b56]">
@@ -37,12 +37,12 @@
                 @php
                     $defaultBlocks = [
                         'site_title' => 'Sujal Sthapit | QA & Full-Stack Engineer',
-                        'hero_badge' => 'Software Engineer · Laravel Developer',
+                        'hero_badge' => 'Software QA & Automation Engineer',
                         'hero_name_first' => 'SUJAL',
                         'hero_name_last' => 'STHAPIT',
                         'hero_meta_1' => 'QA & AUTOMATION ENGINEER',
                         'hero_meta_2' => 'BASED IN KATHMANDU, NEPAL',
-                        'hero_intro' => "I’m Sujal Sthapit, a Software QA & Full-Stack Engineer. I specialize in test automation with Playwright and pytest, backend development with Laravel and PHP, and building reliable, well-tested web applications.",
+                        'hero_intro' => "I’m Sujal Sthapit, a Software QA & Automation Engineer. I test web applications end to end with Playwright and pytest, validate APIs and role-based permissions, and document defects with clear reproduction steps. My full-stack Laravel background helps me trace issues to their root cause and ship fixes that stay fixed.",
                         'hero_cta_primary' => 'Explore Portfolio',
                         'hero_cta_secondary' => 'About Me',
                         'tech_label' => 'Playwright',
@@ -52,8 +52,8 @@
                         'tech_item_4' => 'PHP',
                         'tech_item_5' => 'PostgreSQL',
                         'tech_item_6' => 'GitHub Actions',
-                        'about_heading' => 'Engineered for reliability, performance, and clean maintainability.',
-                        'about_bio' => 'With a background in Information Management (BIM), I bridge the gap between business logic and technical execution. From developing authenticated CRUD applications with Eloquent ORM to deploying live e-commerce solutions with custom analytics tracking, I focus on writing clean, maintainable code that delivers real-world value.',
+                        'about_heading' => 'Quality-first engineering, backed by full-stack depth.',
+                        'about_bio' => 'I’m a Software QA & Automation Engineer with a background in Information Management (BIM). I focus on software quality: writing Playwright and pytest automation, validating APIs and role-based permissions, and documenting defects with clear reproduction steps. Because I also build with Laravel, PHP, and PostgreSQL, I can trace an issue from the interface down to the database and verify the fix properly.',
                         'about_stat_1' => '8th',
                         'about_stat_1_label' => 'Semester BIM Student',
                         'about_stat_2' => '3+',
@@ -67,7 +67,7 @@
                         'cap_02_title' => 'Exploratory, RBAC & API QA',
                         'cap_02_desc' => 'Exploratory testing, role-based access control validation, and API contract testing across Laravel backends.',
                         'cap_03_title' => 'Full-Stack Laravel Development',
-                        'cap_03_desc' => 'Full-stack Laravel applications with Eloquent ORM, relational database design, and Python-driven backend logic.',
+                        'cap_03_desc' => 'I build and maintain the Laravel applications I test: Eloquent models, relational schemas, and API endpoints. This development background helps me isolate root causes and verify fixes end to end.',
                         'cta_divider' => "LET'S TALK · OPEN TO QA ROLES ·",
                         'cta_primary' => 'CONTACT ME',
                         'footer_text' => '© ' . date('Y') . ' Sujal Sthapit. Crafted with Laravel & Tailwind CSS.',
@@ -163,7 +163,7 @@
                         @method('PUT')
 
                         @foreach($sections as $sectionKey => $section)
-                            <div id="section-{{ $sectionKey }}" class="scroll-mt-28 bg-[#f5f1ea] border border-[#d8d0c3] rounded-lg p-6 mb-8">
+                            <div id="section-{{ $sectionKey }}" class="scroll-mt-28 bg-[#f5f1ea] border border-[#d8d0c3] rounded-lg p-4 sm:p-6 mb-8">
                                 <div class="flex items-center gap-2 mb-4">
                                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-[#9a6240] bg-[#f2eee8]">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M3 12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm10-2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z"/></svg>
@@ -193,7 +193,7 @@
                             </div>
                         @endforeach
 
-                        <div class="flex items-center gap-4 pt-8 border-t border-[#d8d0c3]">
+                        <div class="flex flex-wrap items-center gap-4 pt-8 border-t border-[#d8d0c3]">
                             <x-primary-button>{{ __('Save Changes') }}</x-primary-button>
                             <a href="{{ route('portfolio.index') }}" class="text-sm text-stone-600 hover:text-[#b47b56] hover:underline">Cancel</a>
                         </div>
