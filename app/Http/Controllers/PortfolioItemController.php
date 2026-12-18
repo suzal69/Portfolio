@@ -166,7 +166,11 @@ class PortfolioItemController extends Controller
 
         $path = trim($path);
 
-        if (str_starts_with($path, ['http://', 'https://', '//', 'images/', 'storage/'])) {
+        if (str_starts_with($path, 'http://')
+            || str_starts_with($path, 'https://')
+            || str_starts_with($path, '//')
+            || str_starts_with($path, 'images/')
+            || str_starts_with($path, 'storage/')) {
             return;
         }
 
