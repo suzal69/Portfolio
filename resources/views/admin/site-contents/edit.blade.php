@@ -71,13 +71,14 @@
                         'contact_modal_title' => "Let's build better software",
                         'contact_success_heading' => 'Thanks for reaching out',
                         'contact_response_note' => 'Usually replies within a day or two.',
+                        'ga_measurement_id' => '',
                     ];
 
                     $sections = [
                         'settings' => [
                             'label' => 'Global Settings',
                             'desc' => 'Brand name, public contact email, and the CV file path.',
-                            'keys' => ['brand_name', 'contact_email', 'cv_path'],
+                            'keys' => ['brand_name', 'contact_email', 'cv_path', 'ga_measurement_id'],
                         ],
                         'hero' => [
                             'label' => 'Hero Section',
@@ -174,6 +175,7 @@
                         'contact_modal_title' => 'Title at the top of the contact modal.',
                         'contact_success_heading' => 'Heading shown after a message is sent.',
                         'contact_response_note' => 'Small note beside the send button.',
+                        'ga_measurement_id' => 'Optional GA4 ID (e.g. G-XXXXXXXXXX). Only loads on the live site when set.',
                     ];
                 @endphp
 

@@ -1,0 +1,15 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-stone-900 leading-tight">
+            {{ __('Add Site Link') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-8 sm:py-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white shadow-sm rounded-lg p-4 sm:p-6 border border-[#d8d0c3]">
+                @include('admin.links._form')
+            </div>
+        </div>
+    </div>
+</x-app-layout>

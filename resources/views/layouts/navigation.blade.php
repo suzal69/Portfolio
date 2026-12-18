@@ -20,6 +20,10 @@
                         {{ __('Site Content') }}
                     </x-nav-link>
 
+                    <x-nav-link :href="route('links.index')" :active="request()->routeIs('links.*')">
+                        {{ __('Site Links') }}
+                    </x-nav-link>
+
                     <x-nav-link :href="route('portfolio.index')" :active="request()->routeIs('portfolio.*')">
                         {{ __('Manage Projects') }}
                     </x-nav-link>
@@ -93,6 +97,10 @@
 
             <x-responsive-nav-link :href="route('site-contents.edit')" :active="request()->routeIs('site-contents.*')">
                 {{ __('Site Content') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('links.index')" :active="request()->routeIs('links.*')">
+                {{ __('Site Links') }}
             </x-responsive-nav-link>
 
             <x-responsive-nav-link :href="route('portfolio.index')" :active="request()->routeIs('portfolio.*')">

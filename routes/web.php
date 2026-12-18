@@ -7,6 +7,7 @@ use App\Http\Controllers\PortfolioItemController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SiteContentController;
+use App\Http\Controllers\SiteLinkController;
 use App\Http\Controllers\TimelineEntryController;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,9 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     // Site Content Management (CMS)
     Route::get('site-contents', [SiteContentController::class, 'edit'])->name('site-contents.edit');
     Route::put('site-contents', [SiteContentController::class, 'update'])->name('site-contents.update');
+
+    // Site Links Management
+    Route::resource('links', SiteLinkController::class)->names('links')->except('show');
 });
 
 // Legacy URLs: keep the old paths working with clean redirects

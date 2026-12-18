@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BugReport;
 use App\Models\PortfolioItem;
+use App\Models\SiteLink;
 use App\Models\TimelineEntry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,6 +34,9 @@ class PortfolioItemController extends Controller
             'testing_scope'   => 'nullable|string',
             'outcome'         => 'nullable|string',
             'coverage_matrix' => 'nullable|string|max:4000',
+            'sort_order'      => 'nullable|integer|min:0|max:9999',
+            'is_published'    => 'boolean',
+            'is_featured'     => 'boolean',
         ];
     }
 
@@ -41,7 +45,11 @@ class PortfolioItemController extends Controller
      */
     public function publicIndex(): View
     {
-        $items = PortfolioItem::latest()->get();
+        $items = PortfolioItem::where('is_published', true)
+            ->orderByDesc('is_featured')
+            ->orderBy('sort_order')
+            ->orderByDesc('created_at')
+            ->get();
 
         $bugs = BugReport::where('is_public', true)->get()
             ->sortBy(fn (BugReport $bug) => array_search($bug->severity, BugReport::SEVERITIES, true))
@@ -52,7 +60,10 @@ class PortfolioItemController extends Controller
             ->orderBy('id')
             ->get();
 
-        return view('welcome', compact('items', 'bugs', 'timeline'));
+        $navLinks = SiteLink::forDisplay('nav');
+        $socialLinks = SiteLink::forDisplay('social');
+
+        return view('welcome', compact('items', 'bugs', 'timeline', 'navLinks', 'socialLinks'));
     }
 
     /**
@@ -60,9 +71,14 @@ class PortfolioItemController extends Controller
      */
     public function publicShow(PortfolioItem $portfolioItem): View
     {
+        abort_unless($portfolioItem->is_published, 404);
+
         $portfolioItem->load('bugs');
 
-        return view('portfolio.show', compact('portfolioItem'));
+        return view('portfolio.show', [
+            'portfolioItem' => $portfolioItem,
+            'socialLinks' => SiteLink::forDisplay('social'),
+        ]);
     }
 
     /**
@@ -70,7 +86,7 @@ class PortfolioItemController extends Controller
      */
     public function index(): View
     {
-        $items = PortfolioItem::latest()->get();
+        $items = PortfolioItem::orderBy('sort_order')->orderBy('id')->get();
 
         return view('admin.portfolio.index', compact('items'));
     }
@@ -138,6 +154,10 @@ class PortfolioItemController extends Controller
         if ($request->has('coverage_matrix')) {
             $validated['coverage_matrix'] = $this->parseCoverageMatrix($request->input('coverage_matrix'));
         }
+
+        $validated['sort_order'] = $validated['sort_order'] ?? 0;
+        $validated['is_published'] = $request->boolean('is_published');
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->filled('image_url')) {
             $this->deleteImage($item);

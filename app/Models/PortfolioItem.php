@@ -32,10 +32,16 @@ class PortfolioItem extends Model
         'testing_scope',
         'outcome',
         'coverage_matrix',
+        'sort_order',
+        'is_published',
+        'is_featured',
     ];
 
     protected $casts = [
         'coverage_matrix' => 'array',
+        'sort_order' => 'integer',
+        'is_published' => 'boolean',
+        'is_featured' => 'boolean',
     ];
 
     public function bugs(): HasMany

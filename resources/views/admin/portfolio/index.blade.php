@@ -25,6 +25,16 @@
                                 <span class="shrink-0 rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Project</span>
                             </div>
 
+                            <div class="mt-2 flex flex-wrap gap-1.5">
+                                <span class="rounded-full border border-[#e5dfd5] bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">#{{ $item->sort_order }}</span>
+                                @if($item->is_featured)
+                                    <span class="rounded-full border border-[#b47b56]/40 bg-[#b47b56]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Featured</span>
+                                @endif
+                                @if(! $item->is_published)
+                                    <span class="rounded-full border border-stone-300 bg-stone-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">Draft</span>
+                                @endif
+                            </div>
+
                             @if(!empty($item->tech_stack))
                                 <div class="mt-2 flex flex-wrap gap-1.5">
                                     @foreach(array_slice(explode(',', $item->tech_stack), 0, 6) as $tech)
@@ -85,7 +95,18 @@
                         <tbody class="divide-y divide-[#d8d0c3]">
                             @forelse($items as $item)
                                 <tr class="bg-white">
-                                    <td class="px-6 py-4 whitespace-nowrap font-medium text-stone-900">{{ $item->title }}</td>
+                                    <td class="px-6 py-4 font-medium text-stone-900">
+                                        {{ $item->title }}
+                                        <span class="mt-1 flex flex-wrap gap-1.5">
+                                            <span class="rounded-full border border-[#e5dfd5] bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">#{{ $item->sort_order }}</span>
+                                            @if($item->is_featured)
+                                                <span class="rounded-full border border-[#b47b56]/40 bg-[#b47b56]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Featured</span>
+                                            @endif
+                                            @if(! $item->is_published)
+                                                <span class="rounded-full border border-stone-300 bg-stone-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">Draft</span>
+                                            @endif
+                                        </span>
+                                    </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-stone-600">{{ $item->tech_stack }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
                                         @if(!empty($item->github_url))

@@ -27,6 +27,29 @@
         <p class="mt-1 text-xs text-stone-500 italic">A short description shown on the portfolio card.</p>
     </div>
 
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+        <div>
+            <x-input-label for="sort_order" :value="__('Sort Order')" />
+            <x-text-input id="sort_order" type="number" name="sort_order" :value="old('sort_order', $portfolioItem->sort_order ?? 0)" min="0" />
+            <p class="mt-1 text-xs text-stone-500 italic">Lower numbers appear first.</p>
+        </div>
+        <div class="md:pt-7">
+            <input type="hidden" name="is_featured" value="0">
+            <label for="is_featured" class="inline-flex items-center gap-2">
+                <input id="is_featured" type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $portfolioItem->is_featured ?? false)) class="rounded border-[#d8d0c3] bg-white text-[#b47b56] shadow-sm focus:ring-[#b47b56]">
+                <span class="text-sm text-stone-600">{{ __('Feature this project') }}</span>
+            </label>
+        </div>
+        <div class="md:pt-7">
+            <input type="hidden" name="is_published" value="0">
+            <label for="is_published" class="inline-flex items-center gap-2">
+                <input id="is_published" type="checkbox" name="is_published" value="1" @checked(old('is_published', $portfolioItem->is_published ?? true)) class="rounded border-[#d8d0c3] bg-white text-[#b47b56] shadow-sm focus:ring-[#b47b56]">
+                <span class="text-sm text-stone-600">{{ __('Published') }}</span>
+            </label>
+            <p class="mt-1 text-xs text-stone-500 italic">Uncheck to hide as a draft.</p>
+        </div>
+    </div>
+
     <div class="border-t border-[#e5dfd5] pt-6">
         <h3 class="text-sm font-semibold uppercase tracking-wider text-[#9a6240]">QA Case Study (Optional)</h3>
         <p class="mt-1 mb-4 text-xs text-stone-500 italic">Fill these in to turn the project detail page into a structured case study.</p>

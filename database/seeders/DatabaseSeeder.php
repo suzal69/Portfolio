@@ -267,5 +267,7 @@ class DatabaseSeeder extends Seeder
                 ['value' => $content['value'], 'group' => $content['group']]
             );
         }
+
+        $this->call(SiteLinkSeeder::class);
     }
 }

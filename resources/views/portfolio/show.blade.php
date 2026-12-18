@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $portfolioItem->title }} | {{ \App\Models\SiteContent::get('brand_name', 'Sujal Sthapit') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.analytics')
 </head>
 <body class="bg-[#faf8f5] text-stone-900 font-sans antialiased overflow-x-clip selection:bg-[#b47b56] selection:text-[#171717]">
 
@@ -58,6 +59,7 @@
                     <div class="mt-6 flex flex-wrap items-center gap-3">
                         @if($portfolioItem->live_url)
                             <a href="{{ $portfolioItem->live_url }}" target="_blank" rel="noopener noreferrer"
+                               data-track="project_outbound_click" data-project="{{ $portfolioItem->title }}" data-link-type="live_demo"
                                class="inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 text-sm font-bold text-[#faf8f5] hover:bg-[#2c2a29] transition-colors duration-300"
                                aria-label="View {{ $portfolioItem->title }} live site">
                                 Live Site <span aria-hidden="true">↗</span>
@@ -65,6 +67,7 @@
                         @endif
                         @if($portfolioItem->github_url)
                             <a href="{{ $portfolioItem->github_url }}" target="_blank" rel="noopener noreferrer"
+                               data-track="project_outbound_click" data-project="{{ $portfolioItem->title }}" data-link-type="github"
                                class="inline-flex items-center gap-2 rounded-full border border-[#d6cfc4] bg-white px-5 py-2.5 text-sm font-bold text-[#171717] hover:bg-[#f2eee8] hover:border-[#b47b56]/50 transition-colors duration-300"
                                aria-label="View {{ $portfolioItem->title }} on GitHub">
                                 GitHub <span aria-hidden="true">↗</span>
@@ -229,9 +232,9 @@
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-stone-600">
             <p class="text-center sm:text-left">© {{ date('Y') }} Sujal Sthapit. Crafted with Laravel &amp; Tailwind CSS.</p>
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-                <a href="https://github.com/suzal69" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 transition-colors">GitHub</a>
-                <a href="https://www.linkedin.com/in/suzal-sthapit" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 transition-colors">LinkedIn</a>
-                <a href="mailto:{{ \App\Models\SiteContent::get('contact_email', 'sthapitsuzal@gmail.com') }}" class="hover:text-stone-900 transition-colors">Email</a>
+                @foreach($socialLinks as $link)
+                    <a href="{{ $link->url }}" @if(!Str::startsWith($link->url, 'mailto:')) target="_blank" rel="noopener noreferrer" @endif class="hover:text-stone-900 transition-colors">{{ $link->label }}</a>
+                @endforeach
             </div>
         </div>
     </footer>

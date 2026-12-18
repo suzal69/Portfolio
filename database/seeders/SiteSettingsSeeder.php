@@ -21,6 +21,7 @@ class SiteSettingsSeeder extends Seeder
             'cv_path' => ['cv/Sujal-Sthapit-CV.pdf', 'settings'],
             'hero_portrait_path' => ['images/profile.jpg', 'hero'],
             'about_portrait_path' => ['images/profile.jpg', 'about'],
+            'ga_measurement_id' => ['', 'settings'],
             'bugs_heading' => ["Bugs I've Found", 'bugs'],
             'bugs_subtitle' => ['Sanitized defects documented with severity, reproduction steps, and expected vs. actual results. Open a card to read the full report.', 'bugs'],
             'timeline_heading' => ['Experience, Education & Teaching', 'timeline'],

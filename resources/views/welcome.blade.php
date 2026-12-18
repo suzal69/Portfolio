@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ \App\Models\SiteContent::get('site_title', 'Sujal Sthapit | QA & Automation Engineer') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.analytics')
 </head>
 <body class="bg-[#faf8f5] text-stone-900 font-sans antialiased overflow-x-clip selection:bg-[#b47b56] selection:text-[#171717]">
 
@@ -30,12 +31,9 @@
                 {{ $brandName }}
             </a>
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium" aria-label="Primary">
-                <a href="{{ route('home') }}" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Home</a>
-                <a href="#about" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">About</a>
-                <a href="#experience" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Timeline</a>
-                <a href="#projects" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Portfolio</a>
-                <a href="#bugs" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Bugs</a>
-                <a href="#capabilities" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">Capabilities</a>
+                @foreach($navLinks as $link)
+                    <a href="{{ $link->url }}" class="whitespace-nowrap text-stone-600 hover:text-[#9a6240] transition-colors">{{ $link->label }}</a>
+                @endforeach
             </nav>
             <button type="button"
                     @click="open = !open"
@@ -63,12 +61,9 @@
              class="md:hidden border-t border-[#e5dfd5] bg-[#faf8f5]/95 backdrop-blur-md"
              aria-label="Mobile">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-sm font-medium">
-                <a href="{{ route('home') }}" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Home</a>
-                <a href="#about" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">About</a>
-                <a href="#experience" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Timeline</a>
-                <a href="#projects" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Portfolio</a>
-                <a href="#bugs" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Bugs</a>
-                <a href="#capabilities" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">Capabilities</a>
+                @foreach($navLinks as $link)
+                    <a href="{{ $link->url }}" @click="open = false" class="px-3 py-3 rounded-xl text-stone-700 hover:text-[#9a6240] hover:bg-[#f2eee8] transition-colors">{{ $link->label }}</a>
+                @endforeach
             </div>
         </nav>
     </header>
@@ -124,7 +119,7 @@
                     {{ \App\Models\SiteContent::get('hero_cta_primary', 'Explore Portfolio') }}
                 </a>
                 @if($cvAvailable)
-                    <a href="{{ $cvUrl }}" download class="inline-flex items-center justify-center gap-2 rounded-full bg-[#9a6240] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#b47b56] whitespace-nowrap transition-colors duration-300">
+                    <a href="{{ $cvUrl }}" download data-track="cv_download" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#9a6240] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#b47b56] whitespace-nowrap transition-colors duration-300">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/>
                         </svg>
@@ -216,14 +211,14 @@
                         @if($item->github_url || $item->live_url)
                             <div class="flex items-center gap-2">
                                 @if($item->github_url)
-                                    <a href="{{ $item->github_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#b47b56] hover:text-[#9a6240] transition-colors focus:outline-none rounded" aria-label="View {{ $item->title }} on GitHub">
+                                    <a href="{{ $item->github_url }}" target="_blank" rel="noopener noreferrer" data-track="project_outbound_click" data-project="{{ $item->title }}" data-link-type="github" class="inline-flex items-center gap-1 text-[#b47b56] hover:text-[#9a6240] transition-colors focus:outline-none rounded" aria-label="View {{ $item->title }} on GitHub">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><title>GitHub</title><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.42 7.92-5.3 6.6-5.3 6.6c-.926-.65.07-.672.07-.672 1.005.08 1.535 1.06 1.535 1.06 1.168 1.576 2.53 1.123 3.165 1.123 1.25-.397 2.12-1.01 2.12-1.01-1.02-.65-1.92-1.32-2.12-1.99-.07-.38-.29-1.04-.77-1.43-2.57-.36-5.28-1.28-5.28-5.71 0-1.26.45-2.29 1.19-3.1-.12-.3-.54-1.52.12-3.17 0 0 .96-.31 3.15 1.19a11.1 11.1 0 0 1 3 0c2.15-1.5 3.15-1.19 3.15-1.19.66 1.65.24 2.87.12 3.17.74.81 1.19 1.84 1.19 3.1 0 4.43-2.72 5.35-5.29 5.71.42.36.81 1.07.81 2.22 0 1.6-.01 2.9-.01 3.28 0 .315.22.695.83.575C20.565 21.79 24 17.29 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                                         <span class="text-xs font-semibold uppercase tracking-wider whitespace-nowrap">GitHub</span>
                                     </a>
                                 @endif
                                 @if(!empty($item->live_url))
                                     <!-- Live demo link rendered only when a live_url is confirmed on the portfolio item (none seeded yet; add via admin or seeder). -->
-                                    <a href="{{ $item->live_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#b47b56] hover:text-[#9a6240] transition-colors focus:outline-none rounded" aria-label="View {{ $item->title }} live demo">
+                                    <a href="{{ $item->live_url }}" target="_blank" rel="noopener noreferrer" data-track="project_outbound_click" data-project="{{ $item->title }}" data-link-type="live_demo" class="inline-flex items-center gap-1 text-[#b47b56] hover:text-[#9a6240] transition-colors focus:outline-none rounded" aria-label="View {{ $item->title }} live demo">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><title>Live Demo</title><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
                                         <span class="text-xs font-semibold uppercase tracking-wider whitespace-nowrap">Live Demo</span>
                                     </a>
@@ -302,6 +297,7 @@
             <div id="bug-report-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 @foreach($bugs as $bug)
                     <button type="button"
+                            data-track="bug_detail_open" data-bug-id="{{ $bug->id }}"
                             x-show="selectedSeverity === 'all'
                                 ? (showAllBugs || {{ $loop->index }} < 4)
                                 : selectedSeverity === '{{ $bug->severity }}'"
@@ -653,6 +649,9 @@
                 </div>
 
                 @if(session('contact_sent'))
+                    <script>
+                        if (typeof gtag === 'function') { gtag('event', 'contact_submit'); }
+                    </script>
                     <div class="px-5 py-10 text-center sm:px-6" role="status">
                         <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#b47b56]/15 text-[#9a6240]">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -710,11 +709,11 @@
         <footer class="border-t border-[#d4cbbd] py-8 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-stone-600 bg-[#e3ddd2]">
             <p class="max-w-full text-center sm:text-left">{{ \App\Models\SiteContent::get('footer_text', '© ' . date('Y') . ' Sujal Sthapit. Crafted with Laravel & Tailwind CSS.') }}</p>
             <div class="flex flex-row flex-wrap justify-center items-center gap-x-6 gap-y-2 sm:whitespace-nowrap">
-                <a href="https://github.com/suzal69" target="_blank" rel="noopener noreferrer" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">GitHub</a>
-                <a href="https://www.linkedin.com/in/suzal-sthapit" target="_blank" rel="noopener noreferrer" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">LinkedIn</a>
-                <a href="mailto:{{ $contactEmail }}" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Email</a>
+                @foreach($socialLinks as $link)
+                    <a href="{{ $link->url }}" @if(!Str::startsWith($link->url, 'mailto:')) target="_blank" rel="noopener noreferrer" @endif class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">{{ $link->label }}</a>
+                @endforeach
                 @if($cvAvailable)
-                    <a href="{{ $cvUrl }}" download class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Download CV</a>
+                    <a href="{{ $cvUrl }}" download data-track="cv_download" class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">Download CV</a>
                 @else
                     <span class="text-stone-400" title="CV coming soon">Download CV</span>
                 @endif
