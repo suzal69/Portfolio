@@ -13,11 +13,7 @@
     <div class="py-8 sm:py-12">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            @if(session('success'))
-                <div class="mb-4 p-4 bg-[#b47b56]/10 border border-[#b47b56]/20 text-[#9a6240] rounded-md">
-                    {{ session('success') }}
-                </div>
-            @endif
+            <x-flash />
 
             <article class="bg-white shadow-sm rounded-lg border border-[#d8d0c3] overflow-hidden">
                 <div class="border-b border-[#e5dfd5] bg-[#faf8f5] px-5 py-4 sm:px-6">

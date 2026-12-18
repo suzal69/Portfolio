@@ -9,15 +9,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm rounded-lg p-4 sm:p-6 border border-[#d8d0c3]">
 
-                @if ($errors->any())
-                    <div class="mb-4 p-4 bg-[#b47b56]/10 border border-[#b47b56]/20 rounded-md text-[#b47b56]">
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>• {{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+                <x-form-errors />
 
                 @include('admin.timeline._form', ['entry' => $entry])
 

@@ -21,7 +21,7 @@ A full-stack portfolio web application built with Laravel 12 and PHP 8.2, featur
 ## 🛠️ Tech Stack
 
 * **Backend:** Laravel 12, PHP 8.2, Eloquent ORM, custom validation, and resource controllers.
-* **Frontend:** Blade templates, Tailwind CSS, Vite build tooling, Alpine.js, and Axios.
+* **Frontend:** Blade templates, Tailwind CSS, Vite build tooling, and Alpine.js.
 * **Tooling:** Composer for PHP package management and npm for frontend assets.
 
 ---

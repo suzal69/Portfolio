@@ -14,11 +14,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm rounded-lg p-4 sm:p-6 border border-[#d8d0c3]">
 
-                @if(session('success'))
-                    <div class="mb-4 p-4 bg-[#b47b56]/10 border border-[#b47b56]/20 text-[#9a6240] rounded-md">
-                        {{ session('success') }}
-                    </div>
-                @endif
+                <x-flash />
 
                 <!-- Mobile card list -->
                 <ul class="md:hidden space-y-4">

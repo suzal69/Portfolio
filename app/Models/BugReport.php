@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class BugReport extends Model
 {
@@ -39,6 +40,35 @@ class BugReport extends Model
     public function portfolioItem(): BelongsTo
     {
         return $this->belongsTo(PortfolioItem::class);
+    }
+
+    /**
+     * Resolve the stored evidence path to a public URL, or null when it cannot be served.
+     *
+     * Mirrors PortfolioItem::imageUrl(): absolute URLs pass through, public-relative
+     * and storage paths are served when the file exists.
+     */
+    public function evidenceUrl(): ?string
+    {
+        $path = is_string($this->evidence_path) ? trim($this->evidence_path) : '';
+
+        if ($path === '') {
+            return null;
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://', '//'])) {
+            return $path;
+        }
+
+        $path = ltrim($path, '/');
+
+        foreach ([$path, 'storage/'.$path] as $candidate) {
+            if (file_exists(public_path($candidate))) {
+                return asset($candidate);
+            }
+        }
+
+        return null;
     }
 
     /**

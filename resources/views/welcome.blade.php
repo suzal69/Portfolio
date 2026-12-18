@@ -168,8 +168,8 @@
     </section>
 
     <!-- Featured Work Showcase -->
-    @php $totalProjects = count($items ?? []); @endphp
     @php
+        $totalProjects = count($items);
         $categoryLabels = \App\Models\PortfolioItem::CATEGORIES;
     @endphp
     <section id="projects" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#f5f1ea] border-t border-[#e2dbd0]" x-data="{ showAll: false, selectedCategory: 'all' }">
@@ -187,7 +187,7 @@
         </div>
 
         <div class="mb-10 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
-            @foreach(['all' => 'All', 'qa' => 'QA Automation', 'full-stack' => 'Full-Stack', 'data' => 'Python & Data'] as $filterKey => $filterLabel)
+            @foreach(['all' => 'All'] + $categoryLabels as $filterKey => $filterLabel)
                 <button type="button"
                         @click="selectedCategory = '{{ $filterKey }}'"
                         :aria-pressed="selectedCategory === '{{ $filterKey }}'"
@@ -267,8 +267,8 @@
         @php
             $bugPayload = $bugs->map(fn ($bug) => collect($bug->toArray())->only([
                 'id', 'bug_id', 'title', 'severity', 'priority', 'environment',
-                'preconditions', 'steps', 'expected', 'actual', 'status', 'evidence_path',
-            ]));
+                'preconditions', 'steps', 'expected', 'actual', 'status',
+            ])->put('evidence_url', $bug->evidenceUrl()));
             $severityFilters = collect(['all' => 'All'])
                 ->merge(collect(\App\Models\BugReport::SEVERITIES)->mapWithKeys(fn ($severity) => [$severity => ucfirst($severity)]))
                 ->all();
@@ -400,9 +400,9 @@
                                     </div>
                                 </div>
 
-                                <div x-show="active.evidence_path">
+                                <div x-show="active.evidence_url">
                                     <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a6240]">Evidence</h4>
-                                    <a :href="active.evidence_path && active.evidence_path.startsWith('http') ? active.evidence_path : '/storage/' + active.evidence_path"
+                                    <a :href="active.evidence_url"
                                        target="_blank" rel="noopener noreferrer"
                                        class="mt-1.5 inline-flex items-center gap-1 text-[#9a6240] hover:text-[#b47b56] underline">View evidence ↗</a>
                                 </div>

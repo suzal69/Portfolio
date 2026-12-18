@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class PortfolioItem extends Model
 {
@@ -57,13 +58,13 @@ class PortfolioItem extends Model
             return null;
         }
 
-        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '//')) {
+        if (Str::startsWith($path, ['http://', 'https://', '//'])) {
             return $path;
         }
 
         $path = ltrim($path, '/');
 
-        foreach ([$path, 'storage/' . $path] as $candidate) {
+        foreach ([$path, 'storage/'.$path] as $candidate) {
             if (file_exists(public_path($candidate))) {
                 return asset($candidate);
             }

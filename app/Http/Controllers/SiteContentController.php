@@ -3,9 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\SiteContent;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Redirect;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SiteContentController extends Controller
@@ -44,6 +43,6 @@ class SiteContentController extends Controller
             );
         }
 
-        return Redirect::route('site-contents.edit')->with('success', 'Site content updated successfully.');
+        return redirect()->route('site-contents.edit')->with('success', 'Site content updated successfully.');
     }
 }
