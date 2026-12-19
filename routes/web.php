@@ -3,22 +3,24 @@
 use App\Http\Controllers\BugReportController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PortfolioItemController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SiteContentController;
 use App\Http\Controllers\SiteLinkController;
 use App\Http\Controllers\TimelineEntryController;
+use App\Http\Middleware\TrackPageView;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes
-Route::get('/', [PortfolioItemController::class, 'publicIndex'])->name('home');
-Route::get('/portfolio/{portfolioItem}', [PortfolioItemController::class, 'publicShow'])->name('portfolio.show');
+Route::get('/', [PortfolioItemController::class, 'publicIndex'])->middleware(TrackPageView::class)->name('home');
+Route::get('/portfolio/{portfolioItem}', [PortfolioItemController::class, 'publicShow'])->middleware(TrackPageView::class)->name('portfolio.show');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 // Authenticated admin area (/admin/*)
 Route::middleware('auth')->prefix('admin')->group(function () {
-    Route::get('dashboard', fn () => view('dashboard'))->middleware('verified')->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->middleware('verified')->name('dashboard');
 
     // Profile Management
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
