@@ -52,3 +52,18 @@ This ensures projects created through the website are stored in a persistent dat
 1. **Clone the repository:**
    ```bash
    git clone [https://github.com/suzal69/Portfolio.git](https://github.com/suzal69/Portfolio.git)
+
+---
+
+## Google Analytics on the dashboard (optional)
+
+The admin dashboard can show real GA4 numbers next to the built-in visit counter.
+It talks to the GA4 Data API directly, so no extra composer package is needed.
+
+1. In [Google Cloud Console](https://console.cloud.google.com), enable the **Google Analytics Data API**, create a **Service Account**, and download its JSON key.
+2. In GA4: **Admin > Property Access Management** and add the service account `client_email` with the **Viewer** role.
+3. Copy the numeric **Property ID** from GA4 **Admin > Property Settings**.
+4. On Render, upload the JSON key as a **Secret File** and set:
+   - `ANALYTICS_PROPERTY_ID=<numeric property id>`
+   - `ANALYTICS_CREDENTIALS_JSON=/etc/secrets/<secret-file-name>`
+5. Never commit the JSON key. Without these variables the dashboard simply shows the local counter.

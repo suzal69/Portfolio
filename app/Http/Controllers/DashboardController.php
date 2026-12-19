@@ -9,6 +9,7 @@ use App\Models\PortfolioItem;
 use App\Models\SiteContent;
 use App\Models\SiteLink;
 use App\Models\TimelineEntry;
+use App\Services\GoogleAnalytics;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -16,7 +17,7 @@ class DashboardController extends Controller
     /**
      * Admin overview: content counters, visit stats, and recent activity.
      */
-    public function index(): View
+    public function index(GoogleAnalytics $analytics): View
     {
         $content = [
             ['label' => 'Portfolio Items', 'value' => PortfolioItem::count(), 'route' => 'portfolio.index'],
@@ -50,6 +51,18 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
+        $gaStats = null;
+        $gaFailed = false;
+
+        if ($analytics->isConfigured()) {
+            try {
+                $gaStats = $analytics->summary(7);
+            } catch (\Throwable $e) {
+                report($e);
+                $gaFailed = true;
+            }
+        }
+
         return view('dashboard', [
             'content' => $content,
             'visits' => $visits,
@@ -57,6 +70,8 @@ class DashboardController extends Controller
             'topPaths' => $topPaths,
             'recentMessages' => ContactMessage::latest()->limit(5)->get(),
             'gaMeasurementId' => trim(SiteContent::get('ga_measurement_id')),
+            'gaStats' => $gaStats,
+            'gaFailed' => $gaFailed,
         ]);
     }
 }

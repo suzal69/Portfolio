@@ -28,7 +28,7 @@
                 <div class="xl:col-span-2 bg-white shadow-sm rounded-lg border border-[#d8d0c3] p-4 sm:p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-base font-semibold text-stone-900">Site Visits</h3>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400">No raw IPs stored</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Server-side counter · includes bots</span>
                     </div>
 
                     <dl class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -93,10 +93,42 @@
                 <div class="space-y-6">
                     <!-- Google Analytics -->
                     <div class="bg-white shadow-sm rounded-lg border border-[#d8d0c3] p-4 sm:p-6">
-                        <h3 class="text-base font-semibold text-stone-900">Google Analytics</h3>
-                        @if($gaMeasurementId !== '')
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base font-semibold text-stone-900">Google Analytics</h3>
+                            @if($gaMeasurementId !== '')
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-400">{{ $gaMeasurementId }}</span>
+                            @endif
+                        </div>
+
+                        @if($gaStats)
+                            <dl class="mt-4 grid grid-cols-2 gap-3">
+                                <div class="rounded-xl border border-[#e5dfd5] bg-[#faf8f5] p-3">
+                                    <dt class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Users (7d)</dt>
+                                    <dd class="mt-1 text-xl font-black text-stone-900">{{ number_format($gaStats['users']) }}</dd>
+                                </div>
+                                <div class="rounded-xl border border-[#e5dfd5] bg-[#faf8f5] p-3">
+                                    <dt class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Views (7d)</dt>
+                                    <dd class="mt-1 text-xl font-black text-stone-900">{{ number_format($gaStats['views']) }}</dd>
+                                </div>
+                            </dl>
+                            @if($gaStats['top_pages'])
+                                <div class="mt-4 border-t border-[#e5dfd5] pt-3">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#9a6240]">Top Pages (GA4)</h4>
+                                    <ul class="mt-2 space-y-1.5 text-sm">
+                                        @foreach($gaStats['top_pages'] as $page)
+                                            <li class="flex items-center justify-between gap-3">
+                                                <span class="truncate text-stone-600">{{ $page['path'] }}</span>
+                                                <span class="shrink-0 font-semibold text-stone-900">{{ $page['views'] }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        @elseif($gaFailed)
+                            <p class="mt-2 text-sm text-stone-600">GA4 data could not be loaded right now. The server-side counter beside it still works.</p>
+                        @elseif($gaMeasurementId !== '')
                             <p class="mt-2 text-sm text-stone-600">
-                                GA4 is configured with <span class="font-mono font-semibold">{{ $gaMeasurementId }}</span>. The tag only loads on the live site.
+                                GA4 is collecting with <span class="font-mono font-semibold">{{ $gaMeasurementId }}</span>, but dashboard access isn't set up yet. Add the service account credentials on Render to see GA numbers here.
                             </p>
                         @else
                             <p class="mt-2 text-sm text-stone-600">
