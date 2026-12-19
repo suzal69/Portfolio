@@ -67,3 +67,13 @@ It talks to the GA4 Data API directly, so no extra composer package is needed.
    - `ANALYTICS_PROPERTY_ID=<numeric property id>`
    - `ANALYTICS_CREDENTIALS_JSON=/etc/secrets/<secret-file-name>`
 5. Never commit the JSON key. Without these variables the dashboard simply shows the local counter.
+
+### Alternative: OAuth with your own Google account
+
+If GA4 refuses to add the service account as a user, authorize your own account instead:
+
+1. Google Cloud Console > Credentials > **Create credentials > OAuth client ID**, type **Desktop app** (configure the consent screen first if prompted, with the `analytics.readonly` scope and yourself as a test user).
+2. Open the [OAuth Playground](https://developers.google.com/oauthplayground), click the gear icon, enable **Use your own OAuth credentials**, and paste the client ID and secret.
+3. Authorize the scope `https://www.googleapis.com/auth/analytics.readonly` with your Google account.
+4. Exchange the authorization code for tokens and copy the **refresh token**.
+5. On Render set `GA_CLIENT_ID`, `GA_CLIENT_SECRET`, `GA_REFRESH_TOKEN` and `ANALYTICS_PROPERTY_ID`.

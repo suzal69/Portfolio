@@ -25,4 +25,19 @@ return [
     */
     'credentials_json' => env('ANALYTICS_CREDENTIALS_JSON', storage_path('app/analytics/service-account.json')),
 
+    /*
+    |--------------------------------------------------------------------------
+    | OAuth Refresh Token (alternative to a service account)
+    |--------------------------------------------------------------------------
+    |
+    | When GA4 refuses service account access, authorize your own Google
+    | account once and store the refresh token instead. Create an OAuth
+    | client (Desktop app) in Google Cloud to obtain these values.
+    |
+    */
+    'client_id' => env('GA_CLIENT_ID'),
+
+    'client_secret' => env('GA_CLIENT_SECRET'),
+
+    'refresh_token' => env('GA_REFRESH_TOKEN'),
 ];

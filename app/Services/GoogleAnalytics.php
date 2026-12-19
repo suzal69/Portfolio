@@ -8,14 +8,32 @@ use Illuminate\Support\Facades\Http;
 class GoogleAnalytics
 {
     /**
-     * Whether a property ID and readable credentials are configured.
+     * Whether a property ID and a usable auth method are configured.
      */
     public function isConfigured(): bool
     {
+        return filled(config('analytics.property_id'))
+            && ($this->hasRefreshToken() || $this->hasServiceAccount());
+    }
+
+    /**
+     * OAuth credentials are complete.
+     */
+    private function hasRefreshToken(): bool
+    {
+        return filled(config('analytics.client_id'))
+            && filled(config('analytics.client_secret'))
+            && filled(config('analytics.refresh_token'));
+    }
+
+    /**
+     * A readable service account key exists.
+     */
+    private function hasServiceAccount(): bool
+    {
         $credentials = config('analytics.credentials_json');
 
-        return filled(config('analytics.property_id'))
-            && is_string($credentials)
+        return is_string($credentials)
             && is_file($credentials)
             && is_readable($credentials);
     }
@@ -74,11 +92,27 @@ class GoogleAnalytics
     }
 
     /**
-     * Exchange the service account JWT for an OAuth access token.
+     * Exchange the configured credentials for an OAuth access token.
      */
     private function accessToken(): string
     {
-        return Cache::remember('ga4_access_token', now()->addMinutes(50), function (): string {
+        $identity = $this->hasRefreshToken() ? 'oauth' : 'service-account';
+        $cacheKey = 'ga4_access_token_'.md5($identity.'|'.config('analytics.property_id'));
+
+        return Cache::remember($cacheKey, now()->addMinutes(50), function (): string {
+            if ($this->hasRefreshToken()) {
+                return Http::asForm()
+                    ->timeout(10)
+                    ->post('https://oauth2.googleapis.com/token', [
+                        'grant_type' => 'refresh_token',
+                        'client_id' => config('analytics.client_id'),
+                        'client_secret' => config('analytics.client_secret'),
+                        'refresh_token' => config('analytics.refresh_token'),
+                    ])
+                    ->throw()
+                    ->json('access_token');
+            }
+
             $credentials = json_decode((string) file_get_contents(config('analytics.credentials_json')), true);
 
             $assertion = $this->signedJwt(
