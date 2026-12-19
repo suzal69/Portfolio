@@ -8,6 +8,7 @@ use App\Models\SiteLink;
 use App\Models\TimelineEntry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -79,6 +80,32 @@ class PortfolioItemController extends Controller
             'portfolioItem' => $portfolioItem,
             'socialLinks' => SiteLink::forDisplay('social'),
         ]);
+    }
+
+    /**
+     * XML sitemap for search engines: homepage plus every published item.
+     */
+    public function sitemap(): Response
+    {
+        $urls = collect([route('home')])
+            ->merge(
+                PortfolioItem::where('is_published', true)
+                    ->orderByDesc('is_featured')
+                    ->orderBy('sort_order')
+                    ->get()
+                    ->map(fn (PortfolioItem $item) => route('portfolio.show', $item))
+            );
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
+            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        foreach ($urls as $url) {
+            $xml .= '    <url><loc>' . e($url) . "</loc></url>\n";
+        }
+
+        $xml .= '</urlset>';
+
+        return response($xml, 200, ['Content-Type' => 'application/xml']);
     }
 
     /**

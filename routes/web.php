@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 // Public Routes
 Route::get('/', [PortfolioItemController::class, 'publicIndex'])->middleware(TrackPageView::class)->name('home');
 Route::get('/portfolio/{portfolioItem}', [PortfolioItemController::class, 'publicShow'])->middleware(TrackPageView::class)->name('portfolio.show');
+Route::get('/sitemap.xml', [PortfolioItemController::class, 'sitemap'])->name('sitemap');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 // Authenticated admin area (/admin/*)
