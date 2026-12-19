@@ -39,8 +39,8 @@
                             <dd class="mt-0.5"><a href="mailto:{{ $message->email }}" class="font-semibold text-[#9a6240] hover:text-[#b47b56] underline break-all">{{ $message->email }}</a></dd>
                         </div>
                         <div>
-                            <dt class="uppercase tracking-wider text-stone-400">Submitted IP</dt>
-                            <dd class="mt-0.5 font-semibold text-stone-700">{{ $message->submitted_ip ?: 'Not recorded' }}</dd>
+                            <dt class="uppercase tracking-wider text-stone-400">Sender fingerprint</dt>
+                            <dd class="mt-0.5 font-semibold text-stone-700">{{ $message->submitted_ip_hash ? substr($message->submitted_ip_hash, 0, 12).'…' : 'Not recorded' }}</dd>
                         </div>
                         <div>
                             <dt class="uppercase tracking-wider text-stone-400">Received</dt>

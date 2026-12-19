@@ -29,7 +29,7 @@ class ContactController extends Controller
 
         $contactMessage = ContactMessage::create($validated + [
             'is_read' => false,
-            'submitted_ip' => $request->ip(),
+            'submitted_ip_hash' => hash('sha256', (string) $request->ip().'|'.config('app.key')),
         ]);
 
         try {
@@ -47,6 +47,6 @@ class ContactController extends Controller
      */
     private function sent(): RedirectResponse
     {
-        return redirect()->to(route('home') . '#contact')->with('contact_sent', true);
+        return redirect()->to(route('home').'#contact')->with('contact_sent', true);
     }
 }

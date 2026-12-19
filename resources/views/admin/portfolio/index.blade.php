@@ -22,16 +22,16 @@
                         <li class="rounded-2xl border border-[#d8d0c3] bg-[#faf8f5] p-4 shadow-sm">
                             <div class="flex items-start justify-between gap-3">
                                 <h3 class="font-semibold text-stone-900 leading-snug">{{ $item->title }}</h3>
-                                <span class="shrink-0 rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Project</span>
+                                <span class="shrink-0 rounded-full border border-[#e5dfd5] bg-[#f2eee8] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Project</span>
                             </div>
 
                             <div class="mt-2 flex flex-wrap gap-1.5">
-                                <span class="rounded-full border border-[#e5dfd5] bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">#{{ $item->sort_order }}</span>
+                                <span class="rounded-full border border-[#e5dfd5] bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">#{{ $item->sort_order }}</span>
                                 @if($item->is_featured)
-                                    <span class="rounded-full border border-[#b47b56]/40 bg-[#b47b56]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Featured</span>
+                                    <span class="rounded-full border border-[#b47b56]/40 bg-[#b47b56]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Featured</span>
                                 @endif
                                 @if(! $item->is_published)
-                                    <span class="rounded-full border border-stone-300 bg-stone-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">Draft</span>
+                                    <span class="rounded-full border border-stone-300 bg-stone-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">Draft</span>
                                 @endif
                             </div>
 
@@ -98,12 +98,12 @@
                                     <td class="px-6 py-4 font-medium text-stone-900">
                                         {{ $item->title }}
                                         <span class="mt-1 flex flex-wrap gap-1.5">
-                                            <span class="rounded-full border border-[#e5dfd5] bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">#{{ $item->sort_order }}</span>
+                                            <span class="rounded-full border border-[#e5dfd5] bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">#{{ $item->sort_order }}</span>
                                             @if($item->is_featured)
-                                                <span class="rounded-full border border-[#b47b56]/40 bg-[#b47b56]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Featured</span>
+                                                <span class="rounded-full border border-[#b47b56]/40 bg-[#b47b56]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8c5838]">Featured</span>
                                             @endif
                                             @if(! $item->is_published)
-                                                <span class="rounded-full border border-stone-300 bg-stone-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">Draft</span>
+                                                <span class="rounded-full border border-stone-300 bg-stone-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500">Draft</span>
                                             @endif
                                         </span>
                                     </td>

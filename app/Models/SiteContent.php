@@ -16,10 +16,11 @@ class SiteContent extends Model
     ];
 
     /**
-     * Get a site content block by key with a safe default fallback.
+     * Get a site content block by key.
      *
-     * All blocks are loaded once per request so that rendering a page
-     * with many content blocks does not issue a query per block.
+     * Resolution order: database value, then the shared defaults in
+     * config/site.php, then the given fallback. All blocks are loaded once
+     * per request so rendering many blocks does not issue a query per block.
      */
     public static function get(string $key, string $default = ''): string
     {
@@ -29,6 +30,10 @@ class SiteContent extends Model
 
         $value = $contents[$key] ?? null;
 
-        return is_string($value) && $value !== '' ? $value : $default;
+        if (is_string($value) && $value !== '') {
+            return $value;
+        }
+
+        return (string) config("site.defaults.{$key}", $default);
     }
 }

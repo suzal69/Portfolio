@@ -14,10 +14,10 @@
             ? $path
             : asset(ltrim($path, '/'));
 
-        $brandName = \App\Models\SiteContent::get('brand_name', 'Sujal Sthapit');
-        $contactEmail = \App\Models\SiteContent::get('contact_email', 'sthapitsuzal@gmail.com');
+        $brandName = \App\Models\SiteContent::get('brand_name');
+        $contactEmail = \App\Models\SiteContent::get('contact_email');
 
-        $cvPath = \App\Models\SiteContent::get('cv_path', 'cv/Sujal-Sthapit-CV.pdf');
+        $cvPath = \App\Models\SiteContent::get('cv_path');
         $cvUrl = $assetUrl($cvPath);
         $cvAvailable = Str::startsWith($cvPath, ['http://', 'https://', '//']) || file_exists(public_path(ltrim($cvPath, '/')));
     @endphp
@@ -77,7 +77,7 @@
         <div class="relative z-10 mb-6 sm:mb-8 flex justify-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-[#e5dfd5] bg-white/70 px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9a6240]">
                 <span class="h-1.5 w-1.5 rounded-full bg-[#b47b56]" aria-hidden="true"></span>
-                {{ \App\Models\SiteContent::get('hero_badge', 'Software QA & Automation Engineer') }}
+                {{ \App\Models\SiteContent::get('hero_badge') }}
             </span>
         </div>
 
@@ -85,21 +85,21 @@
             <!-- First name -->
             <div class="lg:col-span-1 flex justify-center lg:justify-end items-end min-w-0">
                 <h1 class="max-w-full text-6xl lg:text-8xl font-black uppercase tracking-tighter text-stone-900 leading-none text-center lg:text-right">
-                    {{ \App\Models\SiteContent::get('hero_name_first', 'SUJAL') }}
+                    {{ \App\Models\SiteContent::get('hero_name_first') }}
                 </h1>
             </div>
 
             <!-- Center portrait -->
             <div class="lg:col-span-1 relative flex justify-center">
                 <div class="w-48 h-48 lg:w-64 lg:h-64 rounded-full overflow-hidden border border-[#e5dfd5] bg-white shadow-sm relative">
-                    <img src="{{ $assetUrl(\App\Models\SiteContent::get('hero_portrait_path', 'images/profile.jpg')) }}" alt="{{ $brandName }}" class="w-full h-full object-cover object-top">
+                    <img src="{{ $assetUrl(\App\Models\SiteContent::get('hero_portrait_path')) }}" alt="{{ $brandName }}" class="w-full h-full object-cover object-top">
                 </div>
             </div>
 
             <!-- Last name -->
             <div class="lg:col-span-1 flex justify-center lg:justify-start items-end min-w-0">
                 <h1 class="max-w-full text-6xl lg:text-8xl font-black uppercase tracking-tighter text-stone-900 leading-none text-center lg:text-left">
-                    {{ \App\Models\SiteContent::get('hero_name_last', 'STHAPIT') }}
+                    {{ \App\Models\SiteContent::get('hero_name_last') }}
                 </h1>
             </div>
         </div>
@@ -107,16 +107,16 @@
         <!-- Metadata labels -->
         <div class="relative z-10 mt-10 sm:mt-12 flex flex-col items-center gap-6">
             <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#9a6240]">
-                <span>{{ \App\Models\SiteContent::get('hero_meta_1', 'QA & AUTOMATION ENGINEER') }}</span>
+                <span>{{ \App\Models\SiteContent::get('hero_meta_1') }}</span>
                 <span class="hidden sm:inline-block w-px h-3 bg-[#e5dfd5]"></span>
-                <span>{{ \App\Models\SiteContent::get('hero_meta_2', 'BASED IN KATHMANDU, NEPAL') }}</span>
+                <span>{{ \App\Models\SiteContent::get('hero_meta_2') }}</span>
             </div>
             <p class="text-stone-600 text-base sm:text-lg max-w-xl text-center leading-relaxed">
-                {{ \App\Models\SiteContent::get('hero_intro', "I’m Sujal Sthapit, a Software QA & Automation Engineer. I test web applications end to end with Playwright and pytest, validate APIs and role-based permissions, and document defects with clear reproduction steps. My full-stack Laravel background helps me trace issues to their root cause and ship fixes that stay fixed.") }}
+                {{ \App\Models\SiteContent::get('hero_intro') }}
             </p>
             <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
                 <a href="#projects" class="inline-flex items-center justify-center rounded-full bg-[#171717] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#2c2a29] whitespace-nowrap transition-colors duration-300">
-                    {{ \App\Models\SiteContent::get('hero_cta_primary', 'Explore Portfolio') }}
+                    {{ \App\Models\SiteContent::get('hero_cta_primary') }}
                 </a>
                 @if($cvAvailable)
                     <a href="{{ $cvUrl }}" download data-track="cv_download" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#9a6240] px-7 py-3.5 text-[#faf8f5] text-base font-bold hover:bg-[#b47b56] whitespace-nowrap transition-colors duration-300">
@@ -131,7 +131,7 @@
                     </span>
                 @endif
                 <a href="#about" class="inline-flex items-center justify-center rounded-full border border-[#d6cfc4] bg-white/80 px-7 py-3.5 text-[#171717] text-base font-bold hover:bg-[#f2eee8] whitespace-nowrap transition-colors duration-300">
-                    {{ \App\Models\SiteContent::get('hero_cta_secondary', 'About Me') }}
+                    {{ \App\Models\SiteContent::get('hero_cta_secondary') }}
                 </a>
             </div>
         </div>
@@ -142,21 +142,21 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="overflow-hidden">
                 <div class="animate-marquee flex gap-12 whitespace-nowrap">
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_label', 'Playwright') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_1', 'pytest') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_2', 'Postman') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_3', 'Laravel') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_4', 'PHP') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_5', 'PostgreSQL') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_6', 'GitHub Actions') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_label') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_1') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_2') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_3') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_4') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_5') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_6') }}</span>
                     <!-- Duplicate for seamless loop -->
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_label', 'Playwright') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_1', 'pytest') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_2', 'Postman') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_3', 'Laravel') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_4', 'PHP') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_5', 'PostgreSQL') }}</span>
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_6', 'GitHub Actions') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_label') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_1') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_2') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_3') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_4') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_5') }}</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600">{{ \App\Models\SiteContent::get('tech_item_6') }}</span>
                 </div>
             </div>
         </div>
@@ -172,12 +172,12 @@
             <div>
                 <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Portfolio</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
-                    {{ \App\Models\SiteContent::get('projects_heading', 'Featured Work') }}
+                    {{ \App\Models\SiteContent::get('projects_heading') }}
                 </h2>
                 <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
             </div>
             <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
-                {{ \App\Models\SiteContent::get('projects_subtitle', 'A curated selection of QA automation and full-stack engineering projects.') }}
+                {{ \App\Models\SiteContent::get('projects_subtitle') }}
             </p>
         </div>
 
@@ -274,11 +274,11 @@
             <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-10">
                 <div>
                     <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Bug Reports</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('bugs_heading', "Bugs I've Found") }}</h2>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('bugs_heading') }}</h2>
                     <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
                 </div>
                 <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
-                    {{ \App\Models\SiteContent::get('bugs_subtitle', 'Sanitized defects documented with severity, reproduction steps, and expected vs. actual results. Open a card to read the full report.') }}
+                    {{ \App\Models\SiteContent::get('bugs_subtitle') }}
                 </p>
             </div>
 
@@ -418,26 +418,26 @@
                     <div>
                         <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240]">/ About Me</span>
                         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
-                            {{ \App\Models\SiteContent::get('about_heading', 'Quality-first engineering, backed by full-stack depth.') }}
+                            {{ \App\Models\SiteContent::get('about_heading') }}
                         </h2>
                     </div>
                     <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl">
-                        {{ \App\Models\SiteContent::get('about_bio', 'I’m a Software QA & Automation Engineer with a background in Information Management (BIM). I focus on software quality: writing Playwright and pytest automation, validating APIs and role-based permissions, and documenting defects with clear reproduction steps. Because I also build with Laravel, PHP, and PostgreSQL, I can trace an issue from the interface down to the database and verify the fix properly.') }}
+                        {{ \App\Models\SiteContent::get('about_bio') }}
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6">
                         <div class="p-4 rounded-[1.5rem] bg-white border border-[#d8d0c3] shadow-sm transition-all duration-200 hover:border-[#b47b56]/60 hover:shadow-md">
-                            <span class="text-3xl font-black text-stone-900">{{ \App\Models\SiteContent::get('about_stat_1', '8th') }}</span>
-                            <p class="text-xs uppercase tracking-wider text-stone-600 mt-1">{{ \App\Models\SiteContent::get('about_stat_1_label', 'Semester BIM Student') }}</p>
+                            <span class="text-3xl font-black text-stone-900">{{ \App\Models\SiteContent::get('about_stat_1') }}</span>
+                            <p class="text-xs uppercase tracking-wider text-stone-600 mt-1">{{ \App\Models\SiteContent::get('about_stat_1_label') }}</p>
                         </div>
                         <div class="p-4 rounded-[1.5rem] bg-white border border-[#d8d0c3] shadow-sm transition-all duration-200 hover:border-[#b47b56]/60 hover:shadow-md">
-                            <span class="text-3xl font-black text-stone-900">{{ \App\Models\SiteContent::get('about_stat_2', '3+') }}</span>
-                            <p class="text-xs uppercase tracking-wider text-stone-600 mt-1">{{ \App\Models\SiteContent::get('about_stat_2_label', 'Completed Projects') }}</p>
+                            <span class="text-3xl font-black text-stone-900">{{ \App\Models\SiteContent::get('about_stat_2') }}</span>
+                            <p class="text-xs uppercase tracking-wider text-stone-600 mt-1">{{ \App\Models\SiteContent::get('about_stat_2_label') }}</p>
                         </div>
                     </div>
                 </div>
                 <div class="relative flex justify-center">
                     <div class="w-64 h-64 lg:w-80 lg:h-80 rounded-[2rem] overflow-hidden border border-[#e5dfd5] bg-white shadow-sm relative">
-                        <img src="{{ $assetUrl(\App\Models\SiteContent::get('about_portrait_path', 'images/profile.jpg')) }}" alt="{{ $brandName }}" class="w-full h-full object-cover object-top">
+                        <img src="{{ $assetUrl(\App\Models\SiteContent::get('about_portrait_path')) }}" alt="{{ $brandName }}" class="w-full h-full object-cover object-top">
                     </div>
                 </div>
             </div>
@@ -450,11 +450,11 @@
             <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-12">
                 <div>
                     <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Experience</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('timeline_heading', 'Experience, Education & Teaching') }}</h2>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('timeline_heading') }}</h2>
                     <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
                 </div>
                 <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
-                    {{ \App\Models\SiteContent::get('timeline_subtitle', 'The roles, study, and teaching that shape how I approach software quality.') }}
+                    {{ \App\Models\SiteContent::get('timeline_subtitle') }}
                 </p>
             </div>
 
@@ -490,11 +490,11 @@
         <div class="mb-12 flex flex-col gap-4 md:flex-row md:justify-between md:items-end">
             <div>
                 <span class="text-sm font-semibold uppercase tracking-[0.32em] text-[#9a6240] mb-2 block">/ Capabilities</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('capabilities_heading', 'QA & Test Automation First, Full-Stack Depth Behind It') }}</h2>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('capabilities_heading') }}</h2>
                 <div class="mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-[#b47b56] to-[#9a6240]"></div>
             </div>
             <p class="max-w-xl text-stone-600 text-sm leading-relaxed md:text-right">
-                {{ \App\Models\SiteContent::get('capabilities_subtitle', 'I lead with testing and automation. Laravel development is the supporting depth that helps me isolate root causes and verify fixes.') }}
+                {{ \App\Models\SiteContent::get('capabilities_subtitle') }}
             </p>
         </div>
 
@@ -514,8 +514,8 @@
                         <div class="w-16 h-16 rounded-full bg-[#f2eee8] flex items-center justify-center mb-4">
                             <span class="text-[#8c5838] text-xl">🤖</span>
                         </div>
-                        <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_01_title', 'Test Automation & CI') }}</h4>
-                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_01_desc', 'Playwright and pytest end-to-end UI/API testing integrated with GitHub Actions for continuous quality assurance.') }}</p>
+                        <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_01_title') }}</h4>
+                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_01_desc') }}</p>
                     </div>
 
                     <div x-show="activeCap === 2"
@@ -529,8 +529,8 @@
                         <div class="w-16 h-16 rounded-full bg-[#f2eee8] flex items-center justify-center mb-4">
                             <span class="text-[#9a6240] text-xl">🔍</span>
                         </div>
-                        <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_02_title', 'Exploratory, RBAC & API QA') }}</h4>
-                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_02_desc', 'Exploratory testing, role-based access control validation, and API contract testing across Laravel backends.') }}</p>
+                        <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_02_title') }}</h4>
+                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_02_desc') }}</p>
                     </div>
 
                     <div x-show="activeCap === 3"
@@ -545,8 +545,8 @@
                             <span class="text-[#9a6240] text-xl">⚡</span>
                         </div>
                         <span class="mb-2 inline-flex items-center rounded-full border border-[#e5dfd5] bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-400">Supporting depth</span>
-                        <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_03_title', 'Full-Stack Laravel Development') }}</h4>
-                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_03_desc', 'I build and maintain the Laravel applications I test: Eloquent models, relational schemas, and API endpoints. This development background helps me isolate root causes and verify fixes end to end.') }}</p>
+                        <h4 class="text-xl font-bold text-stone-900 mb-2">{{ \App\Models\SiteContent::get('cap_03_title') }}</h4>
+                        <p class="text-stone-600 text-sm">{{ \App\Models\SiteContent::get('cap_03_desc') }}</p>
                     </div>
                 </div>
             </div>
@@ -559,7 +559,7 @@
                     <div class="flex justify-between items-start">
                         <div class="flex items-center gap-3">
                             <span class="text-xs font-black text-[#9a6240]">01</span>
-                            <span class="text-sm font-semibold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ \App\Models\SiteContent::get('cap_01_title', 'TEST AUTOMATION & CI') }}</span>
+                            <span class="text-sm font-semibold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ \App\Models\SiteContent::get('cap_01_title') }}</span>
                         </div>
                         <span class="text-xs text-stone-600">Click to expand</span>
                     </div>
@@ -571,7 +571,7 @@
                     <div class="flex justify-between items-start">
                         <div class="flex items-center gap-3">
                             <span class="text-xs font-black text-[#9a6240]">02</span>
-                            <span class="text-sm font-semibold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ \App\Models\SiteContent::get('cap_02_title', 'EXPLORATORY, RBAC & API QA') }}</span>
+                            <span class="text-sm font-semibold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ \App\Models\SiteContent::get('cap_02_title') }}</span>
                         </div>
                         <span class="text-xs text-stone-600">Click to expand</span>
                     </div>
@@ -583,7 +583,7 @@
                     <div class="flex justify-between items-start">
                         <div class="flex items-center gap-3">
                             <span class="text-xs font-black text-[#9a6240]">03</span>
-                            <span class="text-sm font-semibold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ \App\Models\SiteContent::get('cap_03_title', 'FULL-STACK LARAVEL DEVELOPMENT') }}</span>
+                            <span class="text-sm font-semibold text-stone-900 group-hover:text-[#b47b56] transition-colors">{{ \App\Models\SiteContent::get('cap_03_title') }}</span>
                         </div>
                         <span class="text-xs text-stone-400">Supporting depth</span>
                     </div>
@@ -600,15 +600,15 @@
         <!-- Marquee Ticker Divider -->
         <div class="overflow-hidden whitespace-nowrap animate-marquee px-4 sm:px-6 lg:px-8">
             <span class="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#9a6240]">
-                {{ \App\Models\SiteContent::get('cta_divider', "LET'S TALK · OPEN TO QA ROLES ·") }}
+                {{ \App\Models\SiteContent::get('cta_divider') }}
             </span>
             <span class="inline-block w-8"></span>
             <span class="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#9a6240]">
-                {{ \App\Models\SiteContent::get('cta_divider', "LET'S TALK · OPEN TO QA ROLES ·") }}
+                {{ \App\Models\SiteContent::get('cta_divider') }}
             </span>
             <span class="inline-block w-8"></span>
             <span class="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#9a6240]">
-                {{ \App\Models\SiteContent::get('cta_divider', "LET'S TALK · OPEN TO QA ROLES ·") }}
+                {{ \App\Models\SiteContent::get('cta_divider') }}
             </span>
         </div>
 
@@ -616,7 +616,7 @@
             <button type="button"
                     @click="contactOpen = true; $nextTick(() => $refs.contactFirst?.focus())"
                     class="inline-flex items-center justify-center rounded-full border border-[#d6cfc4] bg-white/80 px-8 py-4 text-[#171717] text-base font-bold whitespace-nowrap hover:bg-[#f2eee8] hover:border-[#b47b56]/50 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50">
-                {{ \App\Models\SiteContent::get('cta_primary', 'CONTACT ME') }}
+                {{ \App\Models\SiteContent::get('cta_primary') }}
             </button>
             <p class="mt-4 text-sm text-stone-500">
                 Or email <a href="mailto:{{ $contactEmail }}" class="text-[#9a6240] hover:text-[#b47b56] underline">{{ $contactEmail }}</a>
@@ -638,7 +638,7 @@
                 <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-5 py-4 backdrop-blur-md sm:px-6">
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a6240]">/ Contact</p>
-                        <h3 id="contact-modal-title" class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('contact_modal_title', "Let's build better software") }}</h3>
+                        <h3 id="contact-modal-title" class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('contact_modal_title') }}</h3>
                     </div>
                     <button type="button" x-ref="contactClose" @click="contactOpen = false" aria-label="Close contact form"
                             class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-[#f2eee8] hover:text-[#9a6240] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b47b56]/50 transition-colors">
@@ -658,7 +658,7 @@
                                 <path d="M20 6 9 17l-5-5"/>
                             </svg>
                         </span>
-                        <h4 class="mt-4 text-xl font-bold text-stone-900">{{ \App\Models\SiteContent::get('contact_success_heading', 'Thanks for reaching out') }}</h4>
+                        <h4 class="mt-4 text-xl font-bold text-stone-900">{{ \App\Models\SiteContent::get('contact_success_heading') }}</h4>
                         <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-600">Your message is in my inbox. I'll get back to you as soon as I can.</p>
                         <button type="button" @click="contactOpen = false" class="mt-6 inline-flex items-center justify-center rounded-full bg-[#171717] px-6 py-3 text-sm font-bold text-[#faf8f5] hover:bg-[#2c2a29] transition-colors focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50">
                             Close
@@ -698,7 +698,7 @@
                         </div>
 
                         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                            <p class="text-xs text-stone-500">{{ \App\Models\SiteContent::get('contact_response_note', 'Usually replies within a day or two.') }}</p>
+                            <p class="text-xs text-stone-500">{{ \App\Models\SiteContent::get('contact_response_note') }}</p>
                             <x-primary-button>Send Message</x-primary-button>
                         </div>
                     </form>
@@ -707,7 +707,7 @@
         </div>
 
         <footer class="border-t border-[#d4cbbd] py-8 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-stone-600 bg-[#e3ddd2]">
-            <p class="max-w-full text-center sm:text-left">{{ \App\Models\SiteContent::get('footer_text', '© ' . date('Y') . ' Sujal Sthapit. Crafted with Laravel & Tailwind CSS.') }}</p>
+            <p class="max-w-full text-center sm:text-left">{{ \App\Models\SiteContent::get('footer_text') }}</p>
             <div class="flex flex-row flex-wrap justify-center items-center gap-x-6 gap-y-2 sm:whitespace-nowrap">
                 @foreach($socialLinks as $link)
                     <a href="{{ $link->url }}" @if(!Str::startsWith($link->url, 'mailto:')) target="_blank" rel="noopener noreferrer" @endif class="border-b border-[#b47b56]/40 hover:border-b-[#b47b56] hover:text-stone-900 transition-all text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#b47b56]/50 rounded">{{ $link->label }}</a>

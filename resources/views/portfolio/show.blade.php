@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('partials.meta', [
-        'metaTitle' => $portfolioItem->title.' | '.\App\Models\SiteContent::get('brand_name', 'Sujal Sthapit'),
+        'metaTitle' => $portfolioItem->title.' | '.\App\Models\SiteContent::get('brand_name'),
         'metaDescription' => Str::limit(trim(strip_tags($portfolioItem->description)), 160),
         'metaImage' => $portfolioItem->imageUrl(),
     ])
@@ -17,7 +17,7 @@
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#d8d0c3] shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center gap-4">
             <a href="{{ route('home') }}" class="font-bold text-base sm:text-lg tracking-wide text-stone-900 shrink-0">
-                {{ \App\Models\SiteContent::get('brand_name', 'Sujal Sthapit') }}
+                {{ \App\Models\SiteContent::get('brand_name') }}
             </a>
             <a href="{{ route('home') }}#projects" class="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-stone-600 hover:text-[#9a6240] transition-colors">
                 <span aria-hidden="true">←</span> Back to Portfolio

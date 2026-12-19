@@ -15,7 +15,7 @@ class ContactMessage extends Model
         'subject',
         'message',
         'is_read',
-        'submitted_ip',
+        'submitted_ip_hash',
     ];
 
     protected $casts = [

@@ -1,6 +1,6 @@
-# Laravel Portfolio & Project Management App
+# Laravel Portfolio & QA Showcase
 
-A full-stack portfolio web application built with Laravel 12 and PHP 8.2, featuring a public showcase, admin CRUD management, dynamic image uploads, and a responsive Tailwind CSS and Vite frontend.
+A full-stack portfolio web application built with Laravel 12 and PHP 8.2, featuring a public showcase, admin CRUD management, a CMS-backed content editor, bug-report case studies, and a responsive Tailwind CSS and Vite frontend.
 
 ---
 
@@ -13,7 +13,7 @@ A full-stack portfolio web application built with Laravel 12 and PHP 8.2, featur
 ### Admin Control Panel
 * **Portfolio CRUD:** Complete Create, Read, Update, and Delete operations for portfolio items (`admin/portfolio`).
 * **Media Handling:** Secure image upload and deletion managed via Laravel's public storage disk.
-* **Project Management:** Full separate resource CRUD (`Project.php`) tracking project statuses (`pending`, `in_progress`, `completed`) with validation.
+* **CMS:** Site content, navigation links, portfolio ordering/publishing, bug reports, timeline entries, and contact inbox managed from `/admin`.
 * **Authentication:** Protected admin routes utilizing Laravel's auth middleware and profile management.
 
 ---
@@ -46,12 +46,17 @@ If you deploy this app on Render, do not rely on the local SQLite file because R
    - `php artisan migrate --force`
 4. If you use image uploads, also run:
    - `php artisan storage:link`
+5. Recommended production environment values:
+   - `APP_ENV=production`
+   - `APP_DEBUG=false`
+   - `SESSION_SECURE_COOKIE=true` (cookies only over HTTPS)
 
-This ensures projects created through the website are stored in a persistent database and will remain visible after deploys and restarts.
+This ensures content created through the website is stored in a persistent database and remains visible after deploys and restarts.
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/suzal69/Portfolio.git](https://github.com/suzal69/Portfolio.git)
+   git clone https://github.com/suzal69/Portfolio.git
+   ```
 
 ---
 
@@ -77,3 +82,9 @@ If GA4 refuses to add the service account as a user, authorize your own account 
 3. Authorize the scope `https://www.googleapis.com/auth/analytics.readonly` with your Google account.
 4. Exchange the authorization code for tokens and copy the **refresh token**.
 5. On Render set `GA_CLIENT_ID`, `GA_CLIENT_SECRET`, `GA_REFRESH_TOKEN` and `ANALYTICS_PROPERTY_ID`.
+
+### Search Console card
+
+Add the `https://www.googleapis.com/auth/webmasters.readonly` scope when authorizing, then
+the same refresh token also powers the Search Console card. The property defaults to
+`https://portfolio-l89r.onrender.com/` and can be overridden with `SEARCH_CONSOLE_SITE_URL`.

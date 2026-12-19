@@ -6,7 +6,6 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PortfolioItemController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SiteContentController;
 use App\Http\Controllers\SiteLinkController;
 use App\Http\Controllers\TimelineEntryController;
@@ -21,7 +20,7 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 
 // Authenticated admin area (/admin/*)
 Route::middleware('auth')->prefix('admin')->group(function () {
-    Route::get('dashboard', [DashboardController::class, 'index'])->middleware('verified')->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Profile Management
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -40,9 +39,6 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     // Contact Inbox
     Route::resource('messages', ContactMessageController::class)->names('messages')->only(['index', 'show', 'destroy']);
     Route::patch('messages/{message}/read', [ContactMessageController::class, 'markRead'])->name('messages.read');
-
-    // Project Management
-    Route::resource('projects', ProjectController::class);
 
     // Site Content Management (CMS)
     Route::get('site-contents', [SiteContentController::class, 'edit'])->name('site-contents.edit');
