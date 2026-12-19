@@ -270,6 +270,7 @@
         @endphp
         <section id="bugs" class="scroll-mt-24 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#e2dbd0]"
                  x-data="{ selectedSeverity: 'all', showAllBugs: false, active: null, bugs: {{ Js::from($bugPayload) }}, label(value) { return value ? value.replace('-', ' ') : ''; } }"
+                 x-effect="document.body.classList.toggle('overflow-hidden', active !== null)"
                  @keydown.escape.window="active = null">
             <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-end mb-10">
                 <div>
@@ -337,13 +338,13 @@
                  x-transition:leave="transition ease-in duration-150"
                  x-transition:leave-start="opacity-100"
                  x-transition:leave-end="opacity-0"
-                 class="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-6"
+                 class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
                  role="dialog" aria-modal="true" aria-labelledby="bug-modal-title">
                 <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm" @click="active = null" aria-hidden="true"></div>
-                <div class="relative w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-[1.5rem] sm:rounded-[1.5rem] border border-[#d8d0c3] bg-[#faf8f5] shadow-xl">
+                <div class="relative flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-[#d8d0c3] bg-[#faf8f5] shadow-xl sm:max-w-2xl">
                     <template x-if="active">
-                        <div>
-                            <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-5 py-4 backdrop-blur-md sm:px-6">
+                        <div class="flex min-h-0 flex-1 flex-col">
+                            <div class="flex shrink-0 items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-4 py-4 backdrop-blur-md sm:px-6">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#9a6240]" x-text="active.bug_id"></span>
                                     <span class="inline-flex items-center rounded-full border border-[#9a6240] bg-[#9a6240] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#faf8f5]" x-text="active.severity"></span>
@@ -357,7 +358,7 @@
                                 </button>
                             </div>
 
-                            <div class="space-y-5 px-5 py-5 text-sm text-stone-600 sm:px-6 sm:py-6">
+                            <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm text-stone-600 sm:px-6 sm:py-6">
                                 <h3 id="bug-modal-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900" x-text="active.title"></h3>
 
                                 <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-xl border border-[#e5dfd5] bg-white p-4 text-xs">
@@ -596,6 +597,7 @@
     <!-- Closing CTA & Footer -->
     <section id="contact" class="scroll-mt-24 py-16 border-t border-[#e2dbd0] bg-[#ebe5da]"
              x-data="{ contactOpen: {{ ($errors->hasAny(['name', 'email', 'subject', 'message']) || session('contact_sent')) ? 'true' : 'false' }} }"
+             x-effect="document.body.classList.toggle('overflow-hidden', contactOpen)"
              @keydown.escape.window="contactOpen = false">
         <!-- Marquee Ticker Divider -->
         <div class="overflow-hidden whitespace-nowrap animate-marquee px-4 sm:px-6 lg:px-8">
@@ -631,11 +633,11 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="opacity-100"
              x-transition:leave-end="opacity-0"
-             class="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-6"
+             class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
              role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
             <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm" @click="contactOpen = false" aria-hidden="true"></div>
-            <div class="relative w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-[1.5rem] sm:rounded-[1.5rem] border border-[#d8d0c3] bg-[#faf8f5] shadow-xl">
-                <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-5 py-4 backdrop-blur-md sm:px-6">
+            <div class="relative flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-[#d8d0c3] bg-[#faf8f5] shadow-xl">
+                <div class="flex shrink-0 items-start justify-between gap-4 border-b border-[#e5dfd5] bg-[#faf8f5]/95 px-4 py-4 backdrop-blur-md sm:px-6">
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a6240]">/ Contact</p>
                         <h3 id="contact-modal-title" class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">{{ \App\Models\SiteContent::get('contact_modal_title') }}</h3>
@@ -648,11 +650,12 @@
                     </button>
                 </div>
 
+                <div class="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-6">
                 @if(session('contact_sent'))
                     <script>
                         if (typeof gtag === 'function') { gtag('event', 'contact_submit'); }
                     </script>
-                    <div class="px-5 py-10 text-center sm:px-6" role="status">
+                    <div class="py-8 text-center" role="status">
                         <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#b47b56]/15 text-[#9a6240]">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M20 6 9 17l-5-5"/>
@@ -665,7 +668,7 @@
                         </button>
                     </div>
                 @else
-                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-4 px-5 py-5 sm:px-6 sm:py-6">
+                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-4">
                         @csrf
                         <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                             <label for="website">Website</label>
@@ -697,12 +700,13 @@
                             <x-input-error :messages="$errors->get('message')" class="mt-1" />
                         </div>
 
-                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <div class="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                             <p class="text-xs text-stone-500">{{ \App\Models\SiteContent::get('contact_response_note') }}</p>
-                            <x-primary-button>Send Message</x-primary-button>
+                            <x-primary-button class="w-full justify-center sm:w-auto">Send Message</x-primary-button>
                         </div>
                     </form>
                 @endif
+                </div>
             </div>
         </div>
 
