@@ -72,13 +72,14 @@
                         'contact_success_heading' => 'Thanks for reaching out',
                         'contact_response_note' => 'Usually replies within a day or two.',
                         'ga_measurement_id' => '',
+                        'meta_description' => 'Portfolio of Sujal Sthapit, a Software QA & Automation Engineer based in Kathmandu, Nepal. Playwright and pytest automation, API testing, and full-stack Laravel development.',
                     ];
 
                     $sections = [
                         'settings' => [
                             'label' => 'Global Settings',
                             'desc' => 'Brand name, public contact email, and the CV file path.',
-                            'keys' => ['brand_name', 'contact_email', 'cv_path', 'ga_measurement_id'],
+                            'keys' => ['brand_name', 'contact_email', 'cv_path', 'ga_measurement_id', 'meta_description'],
                         ],
                         'hero' => [
                             'label' => 'Hero Section',
@@ -176,6 +177,7 @@
                         'contact_success_heading' => 'Heading shown after a message is sent.',
                         'contact_response_note' => 'Small note beside the send button.',
                         'ga_measurement_id' => 'Optional GA4 ID (e.g. G-XXXXXXXXXX). Only loads on the live site when set.',
+                        'meta_description' => 'Description shown in Google results and link previews (about 160 characters).',
                     ];
                 @endphp
 

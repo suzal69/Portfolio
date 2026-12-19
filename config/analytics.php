@@ -40,4 +40,15 @@ return [
     'client_secret' => env('GA_CLIENT_SECRET'),
 
     'refresh_token' => env('GA_REFRESH_TOKEN'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Search Console Property
+    |--------------------------------------------------------------------------
+    |
+    | The exact URL-prefix property verified in Google Search Console,
+    | including the trailing slash.
+    |
+    */
+    'search_console_site' => env('SEARCH_CONSOLE_SITE_URL', 'https://portfolio-l89r.onrender.com/'),
 ];

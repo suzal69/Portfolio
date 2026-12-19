@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $portfolioItem->title }} | {{ \App\Models\SiteContent::get('brand_name', 'Sujal Sthapit') }}</title>
+    @include('partials.meta', [
+        'metaTitle' => $portfolioItem->title.' | '.\App\Models\SiteContent::get('brand_name', 'Sujal Sthapit'),
+        'metaDescription' => Str::limit(trim(strip_tags($portfolioItem->description)), 160),
+        'metaImage' => $portfolioItem->imageUrl(),
+    ])
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('partials.analytics')
 </head>

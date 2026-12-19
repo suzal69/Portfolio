@@ -140,6 +140,54 @@
                         @endif
                     </div>
 
+                    <!-- Search Console -->
+                    <div class="bg-white shadow-sm rounded-lg border border-[#d8d0c3] p-4 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base font-semibold text-stone-900">Search Console</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400">28 days</span>
+                        </div>
+
+                        @if($scStats)
+                            <dl class="mt-4 grid grid-cols-2 gap-3">
+                                <div class="rounded-xl border border-[#e5dfd5] bg-[#faf8f5] p-3">
+                                    <dt class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Clicks</dt>
+                                    <dd class="mt-1 text-xl font-black text-stone-900">{{ number_format($scStats['clicks']) }}</dd>
+                                </div>
+                                <div class="rounded-xl border border-[#e5dfd5] bg-[#faf8f5] p-3">
+                                    <dt class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Impressions</dt>
+                                    <dd class="mt-1 text-xl font-black text-stone-900">{{ number_format($scStats['impressions']) }}</dd>
+                                </div>
+                                <div class="rounded-xl border border-[#e5dfd5] bg-[#faf8f5] p-3">
+                                    <dt class="text-[10px] font-bold uppercase tracking-wider text-stone-400">CTR</dt>
+                                    <dd class="mt-1 text-xl font-black text-stone-900">{{ $scStats['ctr'] }}%</dd>
+                                </div>
+                                <div class="rounded-xl border border-[#e5dfd5] bg-[#faf8f5] p-3">
+                                    <dt class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Avg position</dt>
+                                    <dd class="mt-1 text-xl font-black text-stone-900">{{ $scStats['position'] }}</dd>
+                                </div>
+                            </dl>
+                            @if($scStats['top_queries'])
+                                <div class="mt-4 border-t border-[#e5dfd5] pt-3">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#9a6240]">Top Queries</h4>
+                                    <ul class="mt-2 space-y-1.5 text-sm">
+                                        @foreach($scStats['top_queries'] as $query)
+                                            <li class="flex items-center justify-between gap-3">
+                                                <span class="truncate text-stone-600">{{ $query['query'] }}</span>
+                                                <span class="shrink-0 font-semibold text-stone-900">{{ $query['clicks'] }} clicks · #{{ $query['position'] }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        @elseif($scFailed)
+                            <p class="mt-2 text-sm text-stone-600">Search Console data could not be loaded. Make sure the refresh token includes the <span class="font-mono">webmasters.readonly</span> scope.</p>
+                        @else
+                            <p class="mt-2 text-sm text-stone-600">
+                                Not connected yet. Add the <span class="font-mono">webmasters.readonly</span> scope when authorizing Google, then this card shows clicks, impressions, CTR, position and top queries.
+                            </p>
+                        @endif
+                    </div>
+
                     <!-- Recent messages -->
                     <div class="bg-white shadow-sm rounded-lg border border-[#d8d0c3] p-4 sm:p-6">
                         <div class="flex items-center justify-between">
